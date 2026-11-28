@@ -236,6 +236,13 @@
       botao.disabled = true;
       try {
         var resposta = await window.Auth.assinar(url, { method: 'DELETE' });
+        if (resposta.status === 401) {
+          // sessão expirada sem possibilidade de renovação: força novo login
+          window.Auth.sair();
+          alert('Sua sessão expirou. Faça login de novo e tente liberar novamente.');
+          location.reload();
+          return;
+        }
         if (!resposta.ok) throw new Error('o banco respondeu ' + resposta.status);
         await carregar();
       } catch (erro) {

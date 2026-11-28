@@ -38,7 +38,16 @@
   };
 
   var meus = function () { return Store.meus() || []; };
-  var souEu = function (id) { return meus().indexOf(id) !== -1; };
+  var souEu = function (id) {
+    var reserva = estado.reservas[id];
+    if (Store.nome === "local") return meus().indexOf(id) !== -1;
+    var uid = window.ConvidadoAuth ? window.ConvidadoAuth.uid() : "";
+    return !!(reserva && reserva.uid && uid && reserva.uid === uid);
+  };
+  var estaReservado = function (id) {
+    var reserva = estado.reservas[id];
+    return !!reserva && reserva.livre !== true;
+  };
 
   /* ---------------- filtros ---------------- */
 
@@ -66,7 +75,7 @@
   function desenha() {
     var visiveis = itens.filter(function (i) {
       if (estado.categoria !== "Todos" && i.categoria !== estado.categoria) return false;
-      var r = !!estado.reservas[i.id];
+      var r = estaReservado(i.id);
       if (estado.filtro === "meus") return r && souEu(i.id);
       if (estado.filtro === "livres") return !r;
       return true;
@@ -86,7 +95,7 @@
   }
 
   function cartao(i) {
-    var reservado = !!estado.reservas[i.id];
+    var reservado = estaReservado(i.id);
     var meu = reservado && souEu(i.id);
     var cls = "item" + (reservado ? " is-reservado" : "") + (meu ? " is-meu" : "");
 
@@ -107,7 +116,7 @@
 
   function atualizaProgresso() {
     var total = itens.length;
-    var feitos = itens.filter(function (i) { return estado.reservas[i.id]; }).length;
+    var feitos = itens.filter(function (i) { return estaReservado(i.id); }).length;
     var pct = total ? Math.round((feitos / total) * 100) : 0;
     if (fill) fill.style.width = pct + "%";
     if (textoTot) textoTot.textContent = feitos + " de " + total + " reservados";
@@ -124,16 +133,19 @@
       b.disabled = true;
       Store.reservar(id).then(function (r) {
         if (r && r.ok) {
-          estado.reservas[id] = 1;
+          estado.reservas[id] = Store.nome === "firebase"
+            ? { t: Date.now(), uid: window.ConvidadoAuth.uid() }
+            : 1;
           desenha();
           var el = lista.querySelector('[data-id="' + id + '"]');
           if (el) { el.classList.add("pulso"); }
           var item = itens.find(function (i) { return i.id === id; });
           mostrarConfirmacao(item ? item.nome : "");
         } else {
-          b.disabled = false;
           recarrega();
-          aviso("Ops, alguém reservou esse agora há pouco.");
+          aviso(r && r.motivo === "ocupado"
+            ? "Esse presente acabou de ser reservado por outra pessoa."
+            : r && r.erro || "Não foi possível reservar agora. Tente novamente.");
         }
       });
       return;
@@ -142,10 +154,15 @@
     if (b.dataset.liberar) {
       var id2 = b.dataset.liberar;
       b.disabled = true;
-      Store.liberar(id2).then(function () {
+      Store.liberar(id2).then(function (r) {
+        if (!r || !r.ok) {
+          recarrega();
+          aviso("Não foi possível cancelar neste aparelho. Tente pelo painel dos noivos.");
+          return;
+        }
         delete estado.reservas[id2];
         desenha();
-        aviso("Item liberado para outro convidado.");
+        aviso("Reserva cancelada. O presente está livre novamente.");
       });
     }
   });
@@ -220,7 +237,7 @@
   function sortear() {
     if (!btnSortear || !caixaSorteio()) return;
 
-    var livres = itens.filter(function (i) { return !estado.reservas[i.id]; });
+    var livres = itens.filter(function (i) { return !estaReservado(i.id); });
 
     if (!livres.length) {
       mostrarSorteio(
@@ -263,7 +280,7 @@
       // reserva; se alguém tomar no meio do caminho, tenta outro livre
       var tentar = function (n) {
         if (n > 6) return Promise.resolve(null);
-        var livreAgora = itens.filter(function (i) { return !estado.reservas[i.id]; });
+        var livreAgora = itens.filter(function (i) { return !estaReservado(i.id); });
         if (!livreAgora.length) return Promise.resolve("acabou");
 
         var aindaLivre = livreAgora.some(function (i) { return i.id === candidatoInicial.id; });
@@ -273,7 +290,9 @@
 
         return Store.reservar(candidato.id).then(function (r) {
           if (r && r.ok) {
-            estado.reservas[candidato.id] = 1;
+            estado.reservas[candidato.id] = Store.nome === "firebase"
+              ? { t: Date.now(), uid: window.ConvidadoAuth.uid() }
+              : 1;
             return candidato;
           }
           return recarrega().then(function () { return tentar(n + 1); });

@@ -131,7 +131,7 @@
         url = urlSemAuth + separador + 'auth=' + encodeURIComponent(nova);
         resposta = await fetch(url, opcoes);
       } else {
-        // sem token válido: tenta SEM o parâmetro auth (DELETE em /reservas permite anônimo nas regras atuais)
+        // Sem token válido, tenta sem autenticação; as regras decidem se a operação é pública.
         resposta = await fetch(urlSemAuth, opcoes);
       }
     }

@@ -117,26 +117,28 @@
           });
         })
         .then(function (estado) {
-          if (estado.atual) {
+          if (estado.atual && estado.atual.livre !== true) {
             return { ok: false, motivo: "ocupado" };
           }
 
-          var headers = { "Content-Type": "application/json" };
-          if (estado.etag) headers["if-match"] = estado.etag;
-          else headers["if-match"] = "null_etag";
+          return window.ConvidadoAuth.sessao().then(function (sessao) {
+            var headers = { "Content-Type": "application/json" };
+            if (estado.etag) headers["if-match"] = estado.etag;
+            else headers["if-match"] = "null_etag";
 
-          return fetch(self.url(id), {
-            method: "PUT",
-            headers: headers,
-            body: JSON.stringify({ t: Date.now() })
-          }).then(function (r) {
-            if (r.ok) return { ok: true };
-            if (r.status === 412) {
-              // outro convidado chegou primeiro
-              if (tentativa < 3) return self.reservar(id, tentativa + 1);
-              return { ok: false, motivo: "ocupado" };
-            }
-            return { ok: false, motivo: "erro", status: r.status };
+            return window.ConvidadoAuth.assinar(self.url(id), {
+              method: "PUT",
+              headers: headers,
+              body: JSON.stringify({ t: Date.now(), uid: sessao.uid })
+            }).then(function (r) {
+              if (r.ok) return { ok: true };
+              if (r.status === 412) {
+                // outro convidado chegou primeiro
+                if (tentativa < 3) return self.reservar(id, tentativa + 1);
+                return { ok: false, motivo: "ocupado" };
+              }
+              return { ok: false, motivo: "erro", status: r.status };
+            });
           });
         })
         .then(function (res) {
@@ -145,19 +147,20 @@
         })
         .catch(function (e) {
           self.erro = "Falha ao reservar: " + e.message;
-          return { ok: false, motivo: "offline" };
+          return { ok: false, motivo: "erro", erro: e.message };
         });
     },
 
     liberar: function (id) {
       var self = this;
       if (!this.base) return Promise.resolve({ ok: false });
-      return fetch(this.url(id), {
-        method: "DELETE",
-        headers: { "if-match": "*" }
-      })
-        .then(function () { desmarcaMeu(id); return { ok: true }; })
-        .catch(function () { return { ok: false }; });
+      return window.ConvidadoAuth.assinar(self.url(id), { method: "DELETE" })
+        .then(function (r) {
+          if (!r.ok) return { ok: false, status: r.status };
+          desmarcaMeu(id);
+          return { ok: true };
+        })
+        .catch(function (e) { return { ok: false, erro: e.message }; });
     },
 
     meus: function () { return lsGet(CHAVE_MEUS, []); },

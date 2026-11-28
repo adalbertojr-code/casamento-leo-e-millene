@@ -38,7 +38,7 @@ Eu conduzi o projeto: defini o que o convite precisava oferecer, escolhi e forne
 
 O site usa o Realtime Database configurado para este projeto. As regras atuais devem ser mantidas no Console do Firebase; elas não são publicadas junto com o site.
 
-- `/reservas`: leitura pública para mostrar os itens escolhidos. Um visitante pode criar uma reserva somente quando o item está livre. A conta autenticada dos noivos pode excluir ou alterar uma reserva.
+- `/reservas`: leitura pública para mostrar os itens escolhidos. O site cria uma conta anônima no Firebase para cada navegador que reserva; essa identidade pode criar e cancelar as próprias reservas. A conta autenticada dos noivos pode alterar ou apagar qualquer reserva.
 - `/rsvp`: leitura exige autenticação. O envio de respostas é público para que os convidados não precisem criar conta; as regras verificam a presença de `nome` e `quando`.
 - A raiz do banco não deve conceder leitura ou escrita pública.
 
@@ -52,7 +52,7 @@ As regras atualmente usadas no banco são:
     "reservas": {
       ".read": true,
       "$item": {
-        ".write": "(!data.exists() && newData.exists()) || (auth != null && auth.token.email === 'painel@leoemillene.com')",
+        ".write": "auth != null && (auth.token.email === 'painel@leoemillene.com' || (!data.exists() && newData.exists() && newData.child('uid').val() === auth.uid) || (data.child('livre').val() === true && newData.child('uid').val() === auth.uid) || (!newData.exists() && data.child('uid').val() === auth.uid))",
         ".validate": "!newData.exists() || (newData.hasChild('t') && newData.child('t').isNumber())"
       }
     },
@@ -66,6 +66,8 @@ As regras atualmente usadas no banco são:
   }
 }
 ```
+
+No Firebase Console, habilite **Authentication → Provedores → Anônimo** para que os convidados recebam uma identidade sem precisar criar conta. Reservas feitas antes desta mudança não têm UID de dono; elas continuam podendo ser removidas pelo painel dos noivos, mas não pelo aparelho do convidado.
 
 As regras do Realtime Database são a barreira de autorização dos dados. A chave Web do Firebase identifica o projeto e pode aparecer no JavaScript enviado ao navegador; ela não substitui as regras nem deve ser tratada como senha. Não inclua credenciais de conta de serviço ou outras chaves privadas no frontend. [Documentação do Firebase sobre chaves de API](https://firebase.google.com/docs/projects/api-keys)
 

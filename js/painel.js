@@ -107,7 +107,9 @@
     var corpo = $('#corpoPresentes');
     var vazio = $('#vazioPresentes');
 
-    var ids = Object.keys(reservas || {});
+    var ids = Object.keys(reservas || {}).filter(function (id) {
+      return !!reservas[id] && reservas[id].livre !== true;
+    });
     $('#numPresentes').textContent = ids.length;
 
     if (!ids.length) {

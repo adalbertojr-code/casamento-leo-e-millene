@@ -161,8 +161,9 @@
    Regras esperadas:
    - raiz: leitura e escrita negadas;
    - /reservas: leitura pública;
-   - /reservas/$item: visitante pode criar uma reserva só se o item ainda
-     estiver livre; a conta autenticada dos noivos pode alterá-la ou apagá-la;
+   - /reservas/$item: cada convidado tem uma identidade anônima do Firebase;
+     ela pode criar e apagar as próprias reservas. A conta dos noivos pode
+     alterar ou apagar qualquer reserva;
    - validar o campo numérico "t" nas reservas que não foram apagadas.
 
    Não coloque permissões públicas de escrita na raiz nem em /reservas:

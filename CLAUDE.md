@@ -1,11 +1,15 @@
-# Diretrizes — Casamento Léo e Millene
+# Instruções do projeto
 
-## Identidade e commits
+Site do casamento de Léo e Millene, feito com HTML, CSS e JavaScript e publicado no GitHub Pages.
 
-- Quando o Claude Code comitar, não incluir o trailer `Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>`.
-- Todos os commits devem ter autoria apenas de `adalbertojr-code <costa.adalbertojr@gmail.com>`.
-- O autor/committer dos commits é o titular do projeto; o Claude atua como assistente de código, não como co-autor.
+## Ao alterar o projeto
 
-## Escopo do projeto
+- Preserve os textos, as imagens e a identidade visual aprovados pelo casal.
+- Confira `LEIA-ME.md` e `js/config.js` antes de mudar datas, RSVP, presentes ou Firebase.
+- Nunca coloque senhas, tokens privados ou credenciais de conta de serviço no frontend.
+- Não enfraqueça as regras do Firebase para contornar erros de autorização.
+- Descreva as contribuições e a autoria dos commits de forma fiel. O projeto foi conduzido pelo titular, com apoio de ferramentas de IA em implementação, depuração e documentação.
 
-Site de casamento dos noivos Léo e Millene com painel de convidados. Hospedagem no GitHub Pages (origin: `https://github.com/adalbertojr-code/casamento-leo-e-millene.git`).
+## Publicação
+
+O workflow `.github/workflows/deploy.yml` publica a branch `master` no GitHub Pages. As variáveis de configuração do Firebase são inseridas durante o deploy.

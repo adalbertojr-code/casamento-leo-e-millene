@@ -152,37 +152,20 @@
 };
 
 /* ------------------------------------------------------------
-   COMO LIGAR AS RESERVAS PARA TODOS OS CONVIDADOS (grátis)
+   RESERVAS COMPARTILHADAS — configuração atual
 
-   1. Abra leo-millene.firebaseio.com / console.firebase.google.com
-      e crie um projeto (o plano Spark é gratuito).
-   2. Menu lateral > "Realtime Database" > criar banco.
-      Escolha a região mais próxima (us-central1 serve).
-   3. Copie a URL que aparece no topo do banco, algo como:
-      https://leo-millene-default-rtdb.firebaseio.com
-   4. Cole em infra.firebaseUrl e troque infra.modo para "firebase".
-   5. Abra a aba "Regras" e cole exatamente isto:
+   O site usa o Realtime Database indicado em infra.firebaseUrl. O
+   workflow do GitHub Pages injeta a URL e a chave Web do Firebase no
+   deploy; a autorização dos dados é feita pelas regras do banco.
 
-      {
-        "rules": {
-          "reservas": {
-            ".read": true,
-            ".write": true,
-            "$item": {
-              ".validate": "newData.hasChild('t')"
-            }
-          }
-        }
-      }
+   Regras esperadas:
+   - raiz: leitura e escrita negadas;
+   - /reservas: leitura pública;
+   - /reservas/$item: visitante pode criar uma reserva só se o item ainda
+     estiver livre; a conta autenticada dos noivos pode alterá-la ou apagá-la;
+   - validar o campo numérico "t" nas reservas que não foram apagadas.
 
-   ATENÇÃO: não use ".read": true / ".write": true na RAIZ do banco.
-   Com escrita livre na raiz, o Firebase não aceita a transação por
-   ETag que o site usa para evitar duas pessoas no mesmo presente,
-   e a lista para de funcionar. A escrita liberada só em "reservas"
-   (como acima) é o que faz a proteção funcionar.
-
-   O campo "t" guarda o horário da reserva, só para diagnóstico.
-
-   Depois do casamento, apague o banco ou volte para modo "local".
+   Não coloque permissões públicas de escrita na raiz nem em /reservas:
+   isso impediria restringir a exclusão a uma conta dos noivos.
    ------------------------------------------------------------ */
 })();

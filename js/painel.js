@@ -235,15 +235,32 @@
 
       botao.disabled = true;
       try {
+        // Remover o nó da reserva de verdade. Um registro { livre: true }
+        // continua sendo considerado reservado pela lista pública.
         var resposta = await window.Auth.assinar(url, { method: 'DELETE' });
         if (resposta.status === 401) {
-          // sessão expirada sem possibilidade de renovação: força novo login
+          var erro401 = '';
+          try {
+            var corpo401 = await resposta.clone().json();
+            erro401 = String(corpo401 && corpo401.error || '').toLowerCase();
+          } catch (ignorado) {}
+          if (erro401.indexOf('permission') !== -1) {
+            throw new Error('o Firebase recusou a exclusão. As regras precisam permitir escrita do UID dos noivos em /reservas.');
+          }
+          // Token expirado ou inválido: pede novo login.
           window.Auth.sair();
           alert('Sua sessão expirou. Faça login de novo e tente liberar novamente.');
           location.reload();
           return;
         }
-        if (!resposta.ok) throw new Error('o banco respondeu ' + resposta.status);
+        if (!resposta.ok) {
+          var detalhe = '';
+          try {
+            var erroBanco = await resposta.json();
+            detalhe = erroBanco && erroBanco.error ? ': ' + erroBanco.error : '';
+          } catch (ignorado) {}
+          throw new Error('o banco respondeu ' + resposta.status + detalhe);
+        }
         await carregar();
       } catch (erro) {
         botao.disabled = false;

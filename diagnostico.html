@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagnóstico da lista de presentes</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://casamento-leo-millene-default-rtdb.firebaseio.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none';">
+<style>
+  :root { --vinho:#9A0525; --tinta:#1B1417; --areia:#F8F3EC; --ok:#1F7A4C; --erro:#B3261E; --aviso:#9A6B00; }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:clamp(20px,4vw,48px); background:var(--areia); color:var(--tinta);
+         font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; line-height:1.6; }
+  main { max-width:820px; margin-inline:auto; }
+  h1 { font-size:clamp(1.4rem,3vw,2rem); margin:0 0 6px; }
+  p.sub { margin:0 0 28px; color:#5a5054; }
+  .cartao { background:#fff; border:1px solid #e4dcd2; padding:20px 22px; margin-bottom:14px; }
+  .linha { display:flex; gap:12px; align-items:flex-start; padding:10px 0; border-bottom:1px solid #f0eae2; }
+  .linha:last-child { border-bottom:0; }
+  .marca { flex:none; width:20px; height:20px; border-radius:50%; display:grid; place-items:center;
+           font-size:12px; font-weight:700; color:#fff; margin-top:2px; }
+  .marca.ok { background:var(--ok); } .marca.erro { background:var(--erro); }
+  .marca.aviso { background:var(--aviso); } .marca.espera { background:#8b8085; }
+  .texto b { display:block; font-size:0.95rem; }
+  .texto span { font-size:0.86rem; color:#6b6064; }
+  code { background:#f4ede4; padding:2px 6px; font-size:0.84em; border-radius:3px; word-break:break-all; }
+  button { font:inherit; background:var(--vinho); color:#fff; border:0; padding:12px 22px;
+           cursor:pointer; margin-top:8px; font-size:0.9rem; }
+  button:hover { opacity:0.9; }
+  button:disabled { opacity:0.5; cursor:default; }
+  .dica { font-size:0.84rem; color:#6b6064; margin-top:14px; }
+  pre { background:#20191c; color:#f0e6ea; padding:14px; overflow:auto; font-size:0.78rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Diagnóstico da lista de presentes</h1>
+  <p class="sub">Confere se o site consegue ler e gravar no banco dos convidados.</p>
+
+  <div class="cartao" id="lista-checagens"></div>
+
+  <button id="btnTeste" type="button">Testar conexão agora</button>
+  <p class="dica">
+    O teste não reserva nada: ele apenas lê a lista e verifica se o modo
+    está configurado. Nenhum presente é marcado.
+  </p>
+
+  <pre id="detalhe" hidden></pre>
+</main>
+
+<script src="js/env.js?v=deploy"></script>
+<script src="js/config.js"></script>
+<script src="js/diagnostico.js"></script>
+</body>
+</html>

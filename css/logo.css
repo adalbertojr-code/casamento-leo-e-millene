@@ -1,0 +1,37 @@
+/* ============================================================
+   LOGO L&M — marca floral dos noivos
+   ============================================================ */
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  flex: none;
+  transition: opacity 0.3s var(--ease);
+}
+
+.logo picture { display: block; width: 100%; }
+
+.logo img { display: block; width: 100%; height: auto; }
+
+.logo--topo {
+  width: clamp(150px, 17vw, 245px);
+  max-height: 72px;
+  overflow: hidden;
+}
+
+.logo--topo img {
+  width: 100%;
+  max-height: 72px;
+  object-fit: contain;
+  object-position: center;
+}
+
+.logo--rodape { width: clamp(64px, 8vw, 88px); }
+
+/* A marca nova fica sobre fundos claros e escuros; a imagem conserva
+   o desenho floral sem precisar de uma segunda versão da arte. */
+.logo--rodape img { display: block; }
+
+.logo:hover { opacity: 0.82; }

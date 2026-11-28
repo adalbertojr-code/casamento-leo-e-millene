@@ -1,0 +1,170 @@
+/* ============================================================
+   RESPONSIVO
+   ============================================================ */
+
+@media (max-width: 1180px) {
+
+  .hero__grade {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  /* empilhado: a foto ocupa a largura toda, entao o esmaecido
+     da borda esquerda e a folga da onda nao se aplicam */
+  .hero__foto {
+    order: -1;
+    grid-row: 1;
+    /* altura em vw, nao aspect-ratio: no Safari do iOS o aspect-ratio
+       num item de grade com min-height:0 colapsava a altura para zero,
+       e ai nao aparece nem o <img> nem o background. 75vw = 4:3. */
+    height: 75vw;
+    padding-bottom: 0;
+    /* rede de seguranca: a mesma foto como fundo do bloco. Se o <img>
+       nao renderizar por qualquer motivo no aparelho, a foto aparece
+       mesmo assim. O <img> por cima cobre este fundo quando funciona. */
+    background-image: url("../assets/foto-casal.webp");
+    background-size: cover;
+    background-position: 50% 28%;
+    background-repeat: no-repeat;
+  }
+
+  /* No celular a foto vem do background do bloco, e o <img> fica
+     escondido. Motivo: o <img> com height em calc + position absolute
+     dentro de um bloco com aspect-ratio se comportava de forma
+     inconsistente no Safari do iOS — em alguns aparelhos a area
+     aparecia vazia. Com background-size: cover o enquadramento e o
+     mesmo e nao depende desse calculo. */
+  .hero__foto img,
+  .hero__foto picture { display: none; }
+
+  .hero__texto {
+    padding-inline: clamp(18px, 4vw, 40px);
+    padding-bottom: clamp(56px, 9vw, 84px);
+  }
+
+  .hero__texto picture:has(.hero__ramo) { width: clamp(150px, 24vw, 240px); }
+
+  .logo--topo { width: clamp(132px, 28vw, 190px); max-height: 58px; }
+  .logo--topo img { max-height: 58px; }
+
+  .historia__grade,
+  .confirmacao__grade,
+  .versiculo__grade {
+    grid-template-columns: 1fr;
+  }
+
+  .historia__figura {
+    position: static;
+    max-width: 420px;
+    margin-inline: auto;
+  }
+
+  .historia__moldura { aspect-ratio: 14 / 13; }
+
+  .versiculo__texto { text-align: center; }
+  .versiculo__citacao { margin-inline: auto; }
+
+  .dia__grade,
+  .dia__grade--unico { grid-template-columns: 1fr; gap: 12px; }
+
+  .cha-destaque { align-items: flex-start; flex-direction: column; }
+  .cha-destaque .botao { width: 100%; }
+}
+
+@media (max-width: 1040px) {
+
+  .nav {
+    position: fixed;
+    inset: 0;
+    background: var(--navy);
+    flex-direction: column;
+    justify-content: center;
+    gap: 22px;
+    font-size: 1.05rem;
+    letter-spacing: 0.18em;
+    z-index: 80;
+    clip-path: circle(0% at calc(100% - 46px) 34px);
+    transition: clip-path 0.55s var(--ease);
+    visibility: hidden;
+  }
+
+  .nav.is-aberto {
+    clip-path: circle(150% at calc(100% - 46px) 34px);
+    visibility: visible;
+  }
+
+  /* grid, e nao inline-block: com display block/inline-block o
+     place-items do botao nao vale e as tres barras ficam no canto */
+  .menu-btn { display: grid; place-items: center; position: relative; z-index: 81; }
+
+  .contagem {
+    padding-block: clamp(50px, 13vw, 70px) clamp(58px, 15vw, 82px);
+  }
+
+  .versiculo {
+    padding-block: clamp(52px, 13vw, 72px) clamp(80px, 22vw, 140px);
+  }
+
+  .contagem__deck { gap: 5px; }
+
+  .cartao-contagem { padding-inline: 2px; }
+
+  .entre { width: 7px; height: 7px; }
+
+  .presentes__barra { gap: 10px; }
+
+  .progresso { flex: 1 1 100%; max-width: none; width: 100%; }
+
+  .acoes-topo { width: 100%; }
+  .chip { flex: 1; text-align: center; padding-inline: 6px; }
+
+  .lista { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 520px) {
+
+  /* 4:3 de altura na tela estreita (era aspect-ratio 3/4) */
+  .hero__foto { height: 133vw; }
+
+  .evento-confirmacao { padding: 13px 12px 3px; }
+  .evento-confirmacao legend { font-size: 0.7rem; letter-spacing: 0.08em; }
+  .evento-confirmacao .radios { flex-direction: column; }
+  .aviso-musica { right: 12px; bottom: 62px; width: min(100% - 24px, 270px); }
+
+  .hero__titulo { font-size: min(13.5vw, 3.4rem); }
+
+  .hero__data-script { font-size: clamp(1.8rem, 7.5vw, 2.5rem); }
+
+  .cartao-contagem__num { font-size: clamp(1.8rem, 9vw, 2.5rem); }
+
+  /* "MINUTOS" e "SEGUNDOS" nao cabiam no cartao estreito do celular:
+     o espacamento de 0,2em empurrava a ultima letra para fora */
+  .cartao-contagem__rot {
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    padding-left: 0.08em;
+  }
+
+  .cartao-contagem { border-radius: 7px; }
+
+  .aviso-musica__texto { font-size: 0.82rem; }
+  .aviso-musica__icone { width: 28px; height: 28px; }
+  .aviso-musica__icone svg { width: 13px; height: 13px; }
+  .aviso-musica__fechar { padding: 2px 4px; }
+
+  .som { width: 46px; height: 46px; }
+
+  .botao { padding: 14px 20px; font-size: 0.8rem; }
+
+  /* alvos de toque confortaveis (minimo 44px) para celulares */
+  .abertura__botao { min-height: 44px; padding-block: 15px; font-size: 0.8rem; }
+  .chip { min-height: 44px; padding-block: 11px; }
+  .filtro { min-height: 44px; padding-block: 11px; }
+  .botao { min-height: 44px; }
+  .item__acao { min-height: 44px; padding-block: 9px; }
+  .som { min-width: 46px; min-height: 46px; }
+  .menu-btn { min-width: 46px; min-height: 46px; }
+
+  .presentes__rodape { justify-content: center; text-align: center; }
+  .presentes__nota { text-align: center; }
+}

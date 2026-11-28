@@ -1,0 +1,270 @@
+/* ============================================================
+   BOTÕES, RODAPÉ, AVISO DE MÚSICA E RESPONSIVO
+   ============================================================ */
+
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--texto);
+  font-size: clamp(0.82rem, 1.3vw, 0.97rem);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 13px 24px;
+  background: var(--navy);
+  color: var(--rosa-claro);
+  border: 1px solid var(--navy);
+  border-radius: 999px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.28s var(--ease);
+  white-space: nowrap;
+}
+
+.botao:hover { background: transparent; color: var(--navy); }
+
+.botao--linha {
+  background: transparent;
+  color: var(--navy);
+  border-color: var(--rosa-faixa);
+}
+
+.botao--linha:hover {
+  background: var(--navy);
+  color: var(--rosa-claro);
+  border-color: var(--navy);
+}
+
+.botao svg { width: 14px; height: 14px; }
+
+/* ---------- rodapé (portado do Kenji & Duda, na nossa paleta) ---------- */
+
+.rodape {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  padding: clamp(52px, 7vw, 82px) clamp(20px, 5vw, 48px) clamp(34px, 5vw, 52px);
+  background:
+    radial-gradient(ellipse 90% 70% at 50% 100%, rgba(241, 168, 177, .22), transparent 70%),
+    var(--rosa-bg);
+  text-align: center;
+  overflow: hidden;
+}
+
+.rodape__monograma {
+  width: min(46vw, 230px);
+  margin: 0 auto clamp(20px, 3vw, 28px);
+  opacity: .95;
+}
+
+.rodape__linha {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-family: var(--display);
+  font-size: clamp(0.95rem, 1.8vw, 1.1rem);
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--navy);
+}
+
+.rodape__linha svg { width: 13px; height: 13px; color: var(--rosa-numero); }
+
+.rodape__versiculo {
+  max-width: 40ch;
+  margin: clamp(18px, 3vw, 26px) auto 0;
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 1.16rem;
+  line-height: 1.72;
+  color: var(--tinta);
+}
+
+.rodape__versiculo span {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--texto);
+  font-style: normal;
+  font-size: .8rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--rosa-numero);
+}
+
+.rodape__links {
+  margin-top: clamp(22px, 3.4vw, 30px);
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.rodape__links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 18px;
+  border-radius: 99px;
+  border: 1px solid rgba(111, 84, 59, .35);
+  font-family: var(--texto);
+  font-size: .78rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--tinta);
+  text-decoration: none;
+  transition: background .3s, color .3s, border-color .3s, transform .3s;
+}
+
+.rodape__links a:hover {
+  background: #fff;
+  color: var(--rosa-numero);
+  border-color: var(--rosa-numero);
+  transform: translateY(-2px);
+}
+
+.rodape__links a svg { width: 17px; height: 17px; flex: 0 0 auto; }
+
+.rodape__credito {
+  margin-top: clamp(24px, 4vw, 34px);
+  font-family: var(--texto);
+  font-size: .84rem;
+  letter-spacing: .1em;
+  color: var(--tinta-2);
+}
+
+/* ---------- aviso de música ---------- */
+
+.aviso-musica {
+  position: fixed;
+  right: clamp(12px, 2vw, 22px);
+  left: auto;
+  bottom: clamp(62px, 8vw, 78px);
+  transform: translateX(12px);
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: min(100% - 28px, 220px);
+  padding: 7px 9px;
+  background: rgba(6, 23, 53, 0.88);
+  border: 1px solid rgba(247, 198, 204, 0.2);
+  border-radius: 999px;
+  color: var(--rosa-claro);
+  box-shadow: 0 10px 24px rgba(6, 23, 53, 0.2);
+  opacity: 0;
+  /* visibility impede que o aviso apareca cortado no meio da tela
+     durante a animacao de saida (o transform levava ~0,6s) */
+  visibility: hidden;
+  transition: transform 0.6s var(--ease), opacity 0.4s var(--ease), visibility 0s linear 0.6s;
+}
+
+.aviso-musica.is-on { visibility: visible; transition-delay: 0s, 0s, 0s; }
+
+.aviso-musica.is-on { transform: translateX(0); opacity: 1; }
+
+.aviso-musica__icone {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(247, 198, 204, 0.4);
+  color: var(--rosa-numero);
+}
+
+.aviso-musica__icone svg { width: 12px; height: 12px; }
+
+.aviso-musica__texto {
+  flex: 1;
+  font-family: var(--texto);
+  font-size: clamp(0.72rem, 1.1vw, 0.82rem);
+  line-height: 1.45;
+}
+
+.aviso-musica__texto b {
+  display: block;
+  font-weight: 400;
+  color: var(--branco);
+  font-size: 0.9em;
+  letter-spacing: 0.04em;
+}
+
+.aviso-musica__fechar {
+  flex: none;
+  background: none;
+  border: 0;
+  color: rgba(247, 198, 204, 0.7);
+  cursor: pointer;
+  padding: 4px 6px;
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+.aviso-musica__fechar:hover { color: var(--branco); }
+
+.ondas { display: inline-flex; align-items: flex-end; gap: 2px; height: 11px; margin-left: 5px; }
+.ondas i { display: block; width: 2px; background: var(--rosa-numero); animation: onda 1s var(--ease) infinite; }
+.ondas i:nth-child(1) { height: 40%; animation-delay: 0s; }
+.ondas i:nth-child(2) { height: 100%; animation-delay: 0.18s; }
+.ondas i:nth-child(3) { height: 65%; animation-delay: 0.36s; }
+.ondas i:nth-child(4) { height: 85%; animation-delay: 0.54s; }
+
+@keyframes onda {
+  0%, 100% { transform: scaleY(0.35); }
+  50%      { transform: scaleY(1); }
+}
+
+/* ---------- botão de som ---------- */
+
+.som {
+  position: fixed;
+  right: clamp(12px, 2vw, 22px);
+  bottom: clamp(12px, 2vw, 22px);
+  z-index: 91;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(247, 198, 204, 0.45);
+  background: var(--navy);
+  color: var(--rosa-claro);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.85);
+  transition: all 0.35s var(--ease);
+}
+
+.som.is-on { opacity: 1; pointer-events: auto; transform: none; }
+.som:hover { background: var(--rosa-numero); color: var(--navy); border-color: var(--rosa-numero); }
+.som svg { width: 18px; height: 18px; }
+.som .cruzado { display: none; }
+.som.is-mudo .cruzado { display: block; }
+.som.is-mudo .normal { display: none; }
+
+/* ---------- toast ---------- */
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  transform: translate(-50%, 170%);
+  z-index: 95;
+  background: var(--navy);
+  color: var(--rosa-claro);
+  border-radius: 999px;
+  font-family: var(--texto);
+  font-size: clamp(0.95rem, 1.55vw, 1.1rem);
+  padding: 12px 22px;
+  max-width: min(100% - 28px, 420px);
+  text-align: center;
+  box-shadow: 0 14px 34px rgba(6, 23, 53, 0.3);
+  visibility: hidden;
+  transition: transform 0.5s var(--ease), visibility 0s linear 0.5s;
+}
+
+.toast.is-on { transform: translate(-50%, 0); visibility: visible; transition-delay: 0s; }

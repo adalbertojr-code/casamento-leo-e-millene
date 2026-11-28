@@ -1,0 +1,16 @@
+# sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ambiente / segredos
+.env
+.env.*
+!.env.example
+
+# editor
+.vscode/
+.idea/
+
+# ferramentas locais do Claude Code
+.claude/

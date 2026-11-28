@@ -1,0 +1,77 @@
+* { box-sizing: border-box; }
+
+body { margin: 0; background: var(--rosa-bg); color: var(--tinta); font-family: var(--texto); font-size: clamp(17px, 1.35vw, 21px); line-height: 1.65; }
+
+.painel-shell { width: min(100% - 56px, 1440px); margin: 0 auto; padding: 52px 0 64px; }
+.painel-cabeca { text-align: center; padding-bottom: 40px; }
+.painel-marca { display: block; width: 116px; margin: 0 auto 12px; }
+.painel-marca img { width: 100%; height: auto; }
+.painel-kicker, .painel-sub { margin: 0; color: var(--tinta-2); letter-spacing: .14em; }
+.painel-kicker { font-size: .92rem; text-transform: uppercase; }
+.painel-cabeca h1 { margin: 8px 0 4px; color: var(--navy); font-family: var(--script); font-size: clamp(3rem, 6vw, 5rem); font-weight: 400; line-height: 1.1; }
+.painel-sub { font-size: clamp(.9rem, 1.4vw, 1.05rem); letter-spacing: .08em; }
+
+.painel-aviso { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 0 auto 34px; padding: 14px 20px; border: 1px solid var(--rosa-borda); border-radius: 99px; background: rgba(255,255,255,.48); color: var(--tinta-2); font-size: 1.05rem; text-align: center; }
+.painel-aviso b { color: var(--navy); font-weight: 400; }
+.painel-aviso__ponto { width: 8px; height: 8px; border-radius: 50%; background: var(--rosa-numero); box-shadow: 0 0 0 4px rgba(224,136,152,.14); }
+
+.painel-login { width: min(100%, 480px); margin: 0 auto 40px; padding: clamp(26px, 3.5vw, 44px); border: 1px solid var(--rosa-borda); border-radius: 14px; background: rgba(255,255,255,.65); box-shadow: 0 24px 60px -42px rgba(6,23,53,.4); }
+.painel-login .form { gap: 20px; }
+.painel-login .campo > label { font-size: 1.02rem; }
+.painel-login .campo input { padding: 15px 17px; font-size: 1.15rem; }
+.painel-login h2 { margin: 0 0 4px; text-align: center; font-family: var(--script); font-weight: 400; font-size: clamp(2rem, 3.4vw, 2.6rem); color: var(--navy); }
+.painel-login > .form > .campo:first-child { margin-top: 14px; }
+.painel-botao--entrar { width: 100%; margin-top: 8px; padding: 16px 18px; border: 0; border-radius: 99px; background: var(--navy); color: var(--rosa-claro); font: inherit; font-size: 1rem; letter-spacing: .14em; text-transform: uppercase; cursor: pointer; }
+.painel-botao--entrar:hover { background: #0b2450; }
+.campo--erro input { border-color: #c0392b !important; }
+.campo__erro { display: none; color: #c0392b; font-size: .95rem; }
+.campo--erro .campo__erro { display: block; }
+
+.painel-resumo { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 34px; }
+.painel-numero { padding: 30px 18px 26px; border: 1px solid var(--rosa-borda); border-radius: 12px; background: rgba(255,255,255,.58); text-align: center; }
+.painel-numero strong { display: block; color: var(--navy); font-family: var(--display); font-size: clamp(2.6rem, 4vw, 3.6rem); font-weight: 400; line-height: 1; }
+.painel-numero span { display: block; margin-top: 10px; color: var(--tinta-2); font-size: .98rem; letter-spacing: .1em; text-transform: uppercase; }
+
+.painel-conteudo { border: 1px solid var(--rosa-borda); border-radius: 14px; background: rgba(255,255,255,.5); overflow: hidden; }
+.painel-abas { display: flex; padding: 0 28px; border-bottom: 1px solid var(--rosa-borda); }
+.painel-aba { padding: 20px 16px 16px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--tinta-2); font: inherit; font-size: 1.08rem; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; }
+.painel-aba + .painel-aba { margin-left: 14px; }
+.painel-aba.is-ativa { border-color: var(--rosa-numero); color: var(--navy); }
+.painel-acoes { display: flex; align-items: center; gap: 12px; padding: 20px 28px; }
+.painel-acoes span { margin-right: auto; color: var(--tinta-2); font-size: 1rem; }
+.painel-botao { padding: 12px 22px; border-radius: 99px; font: inherit; font-size: .92rem; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; }
+.painel-botao--linha { border: 1px solid rgba(224,136,152,.55); background: transparent; color: var(--rosa-numero); }
+.painel-botao--linha:hover { background: var(--rosa-numero); color: #fff; }
+.painel-bloco { padding: 0 28px 28px; }
+.painel-bloco[hidden] { display: none; }
+.tabela-scroll { overflow-x: auto; }
+.painel-tabela { width: 100%; min-width: 760px; border-collapse: collapse; font-size: 1.05rem; }
+.painel-tabela th { padding: 14px 16px; color: var(--tinta-2); font-size: .9rem; font-weight: 400; letter-spacing: .1em; text-align: left; text-transform: uppercase; }
+.painel-tabela td { padding: 18px 16px; border-top: 1px solid rgba(245,212,216,.8); vertical-align: top; }
+.painel-tabela td:first-child { color: var(--navy); }
+.painel-tabela td:last-child { text-align: right; }
+.painel-selo { display: inline-block; padding: 4px 12px; border-radius: 99px; font-size: .82rem; letter-spacing: .06em; text-transform: uppercase; }
+.painel-selo--sim { background: rgba(111,148,85,.14); color: #55763e; }
+.painel-selo--nao { background: rgba(108,95,99,.1); color: var(--tinta-2); }
+.painel-apagar { border: 0; background: none; color: var(--rosa-numero); font-size: 1.2rem; line-height: 1; cursor: pointer; }
+.painel-vazio { padding: 40px 12px 16px; color: var(--tinta-2); text-align: center; font-size: 1.1rem; }
+.painel-rodape { display: flex; justify-content: center; gap: 9px; padding-top: 26px; color: var(--tinta-2); font-size: .95rem; letter-spacing: .04em; }
+.painel-rodape a { color: var(--navy); }
+
+@media (max-width: 650px) {
+  .painel-shell { width: min(100% - 24px, 1180px); padding-top: 26px; }
+  .painel-cabeca { padding-bottom: 28px; }
+  .painel-marca { width: 94px; }
+  .painel-cabeca h1 { font-size: clamp(2.7rem, 12vw, 3.8rem); }
+  .painel-resumo { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .painel-numero { padding: 22px 10px 19px; }
+  .painel-numero strong { font-size: 2.5rem; }
+  .painel-numero span { font-size: .78rem; }
+  .painel-aviso { border-radius: 12px; font-size: .92rem; }
+  .painel-login { padding: 24px 18px; }
+  .painel-acoes { flex-wrap: wrap; }
+  .painel-acoes span { width: 100%; margin-right: 0; }
+  .painel-bloco { padding-inline: 10px; }
+  .painel-abas { padding-inline: 10px; }
+  .painel-rodape { flex-wrap: wrap; text-align: center; }
+}

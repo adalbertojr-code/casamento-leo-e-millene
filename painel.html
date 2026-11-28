@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Painel dos noivos — Léo & Millene</title>
+  <meta name="theme-color" content="#061735">
+  <link rel="icon" href="assets/arte/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Great+Vibes&family=Marcellus&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css?v=20261127-painel">
+  <link rel="stylesheet" href="css/painel.css?v=20261127-painel4">
+  <link rel="stylesheet" href="css/formulario.css?v=20261124-visual1">
+</head>
+<body>
+  <main class="painel-shell">
+    <header class="painel-cabeca">
+      <a class="painel-marca" href="index.html" aria-label="Voltar ao convite">
+        <img src="assets/arte/logo-coracao.png" alt="Léo e Millene" width="1024" height="789">
+      </a>
+      <p class="painel-kicker">Léo &amp; Millene · 18.09.2027</p>
+      <h1>Painel dos noivos</h1>
+      <p class="painel-sub">Um cantinho para acompanhar cada confirmação e cada carinho.</p>
+    </header>
+
+    <section class="painel-aviso" aria-label="Modo atual">
+      <span class="painel-aviso__ponto" aria-hidden="true"></span>
+      <span id="painelAvisoTexto"><b>Ligado ao Firebase</b> · os dados abaixo vêm direto do banco do casamento.</span>
+    </section>
+
+    <!-- ============ login ============ -->
+    <section class="painel-login" id="painelLogin" hidden>
+      <h2>Bem-vindos de volta</h2>
+      <form class="form" id="formLogin">
+        <div class="campo">
+          <label for="email">E-mail dos noivos</label>
+          <input type="email" id="email" autocomplete="username" placeholder="voce@exemplo.com" required>
+        </div>
+        <div class="campo">
+          <label for="senha">Senha</label>
+          <input type="password" id="senha" autocomplete="current-password" placeholder="••••••••" required>
+          <span class="campo__erro" id="erroSenha">E-mail ou senha incorretos.</span>
+        </div>
+        <button class="painel-botao painel-botao--entrar" type="submit">Entrar</button>
+      </form>
+    </section>
+
+    <!-- ============ conteúdo ============ -->
+    <section class="painel-conteudo" id="painelConteudo" hidden aria-label="Dados do painel">
+      <div class="painel-resumo" aria-label="Resumo do casamento">
+        <article class="painel-numero"><strong id="numConfirmados">—</strong><span>Confirmados</span></article>
+        <article class="painel-numero"><strong id="numPessoas">—</strong><span>Pessoas no total</span></article>
+        <article class="painel-numero"><strong id="numNaoVao">—</strong><span>Não vão</span></article>
+        <article class="painel-numero"><strong id="numPresentes">—</strong><span>Presentes reservados</span></article>
+      </div>
+
+      <div class="painel-abas" role="tablist" aria-label="Dados">
+        <button class="painel-aba is-ativa" type="button" role="tab" aria-selected="true" data-aba="rsvp">Confirmações</button>
+        <button class="painel-aba" type="button" role="tab" aria-selected="false" data-aba="presentes">Presentes</button>
+      </div>
+      <div class="painel-acoes">
+        <span id="ultimaAtualizacao">Carregando…</span>
+        <button class="painel-botao painel-botao--linha" type="button" id="btnAtualizar">Atualizar</button>
+        <button class="painel-botao painel-botao--linha" type="button" id="btnSair">Sair</button>
+      </div>
+
+      <div class="painel-bloco is-ativo" id="blocoRsvp" role="tabpanel">
+        <div class="tabela-scroll">
+          <table class="painel-tabela">
+            <thead><tr><th>Nome</th><th>Vai</th><th>Acompanhantes</th><th>WhatsApp</th><th>Recado</th><th>Quando</th><th></th></tr></thead>
+            <tbody id="corpoRsvp"></tbody>
+          </table>
+        </div>
+        <p class="painel-vazio" id="vazioRsvp" hidden>Nenhuma confirmação registrada.</p>
+      </div>
+
+      <div class="painel-bloco" id="blocoPresentes" role="tabpanel" hidden>
+        <div class="tabela-scroll">
+          <table class="painel-tabela">
+            <thead><tr><th>Presente</th><th>Categoria</th><th>Reservado em</th><th></th></tr></thead>
+            <tbody id="corpoPresentes"></tbody>
+          </table>
+        </div>
+        <p class="painel-vazio" id="vazioPresentes" hidden>Nenhum presente reservado.</p>
+      </div>
+    </section>
+
+    <footer class="painel-rodape">
+      <a href="index.html">Voltar para o convite</a>
+      <span>·</span>
+      <span>Painel privado dos noivos</span>
+    </footer>
+  </main>
+  <script src="js/config.js?v=20261127-firebase1"></script>
+  <script src="js/auth.js?v=20261127-firebase1"></script>
+  <script src="js/presentes.js?v=20261127-firebase1"></script>
+  <script src="js/rsvp.js?v=20261127-firebase1"></script>
+  <script src="js/painel.js?v=20261127-firebase1"></script>
+</body>
+</html>

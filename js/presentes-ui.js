@@ -97,8 +97,10 @@
         : '<button class="item__acao" type="button" data-reservar="' + esc(i.id) + '" aria-label="Reservar ' + esc(i.nome) + '">Reservar</button>';
 
     return '<li class="' + cls + '" data-id="' + esc(i.id) + '">' +
-      '<span class="item__nome">' + esc(i.nome) + "</span>" +
-      '<span class="item__cat">' + esc(i.categoria) + "</span>" +
+      '<span class="item__info">' +
+        '<span class="item__nome">' + esc(i.nome) + "</span>" +
+        '<span class="item__cat">' + esc(i.categoria) + "</span>" +
+      "</span>" +
       acao +
       "</li>";
   }
@@ -126,7 +128,8 @@
           desenha();
           var el = lista.querySelector('[data-id="' + id + '"]');
           if (el) { el.classList.add("pulso"); }
-          aviso("Reservado. Obrigado por fazer parte da nossa história.");
+          var item = itens.find(function (i) { return i.id === id; });
+          mostrarConfirmacao(item ? item.nome : "");
         } else {
           b.disabled = false;
           recarrega();
@@ -174,24 +177,136 @@
     desenha();
   });
 
-  if (btnSurpresa) {
-    btnSurpresa.addEventListener("click", function () {
-      var livres = itens.filter(function (i) { return !estado.reservas[i.id]; });
-      if (!livres.length) { aviso("A lista já foi toda reservada. Obrigado!"); return; }
-      var sorteado = livres[Math.floor(Math.random() * livres.length)];
-      estado.categoria = "Todos";
-      Array.prototype.forEach.call(filtros.children, function (c, n) {
-        c.setAttribute("aria-pressed", n === 0 ? "true" : "false");
-      });
-      desenha();
-      var el = lista.querySelector('[data-id="' + sorteado.id + '"]');
-      if (el) {
-        el.classList.add("pulso");
-        el.scrollIntoView({ behavior: "smooth", block: "center" });
+  /* ---------------- confirmação em destaque ---------------- */
+
+  var confirmacaoTimer = null;
+
+  function mostrarConfirmacao(nomeItem) {
+    var caixa = document.getElementById("confirmacaoPresente");
+    if (!caixa) return;
+    var nome = document.getElementById("confirmacaoItem");
+    if (nome) nome.textContent = nomeItem ? "“" + nomeItem + "”" : "";
+    caixa.hidden = false;
+    clearTimeout(confirmacaoTimer);
+    confirmacaoTimer = setTimeout(esconderConfirmacao, 12000);
+    caixa.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+  function esconderConfirmacao() {
+    var caixa = document.getElementById("confirmacaoPresente");
+    if (caixa) caixa.hidden = true;
+    clearTimeout(confirmacaoTimer);
+  }
+
+  (function ligarConfirmacao() {
+    var fechar = document.getElementById("fecharConfirmacao");
+    if (fechar) fechar.addEventListener("click", esconderConfirmacao);
+  })();
+
+  /* ---------------- sorteio com roleta (do Kenji & Duda) ---------------- */
+
+  var caixaSorteio = function () { return document.getElementById("sorteio"); };
+  var btnSortear = document.getElementById("btnSortear");
+
+  function mostrarSorteio(html, classe) {
+    var caixa = caixaSorteio();
+    if (!caixa) return;
+    caixa.innerHTML = html;
+    caixa.classList.add("tem-resultado");
+    caixa.classList.remove("sorteio--rolando");
+    if (classe) caixa.classList.add(classe);
+  }
+
+  function sortear() {
+    if (!btnSortear || !caixaSorteio()) return;
+
+    var livres = itens.filter(function (i) { return !estado.reservas[i.id]; });
+
+    if (!livres.length) {
+      mostrarSorteio(
+        '<span class="sorteio__rotulo">Todos reservados</span>' +
+        '<span class="sorteio__item sorteio__item--fim">A lista já está completa — que alegria!</span>'
+      );
+      btnSortear.disabled = true;
+      return;
+    }
+
+    btnSortear.setAttribute("aria-busy", "true");
+    esconderConfirmacao();
+
+    // escolhe AGORA o que vai sair; a roleta só gira e pousa nesse item
+    var candidatoInicial = livres[Math.floor(Math.random() * livres.length)];
+
+    var caixa = caixaSorteio();
+    caixa.classList.remove("tem-resultado");
+    caixa.innerHTML =
+      '<span class="sorteio__rotulo">Sorteando…</span>' +
+      '<span class="sorteio__item" id="sorteioAtual">—</span>';
+    caixa.classList.add("tem-resultado", "sorteio--rolando");
+
+    var atual = document.getElementById("sorteioAtual");
+
+    var soltar = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+    var giros = [70, 70, 70, 70, 80, 80, 90, 100, 110, 125, 145, 170, 200, 240, 290];
+
+    var passo = function (i) {
+      if (i >= giros.length) return Promise.resolve();
+      if (atual) {
+        atual.textContent = (i === giros.length - 1)
+          ? candidatoInicial.nome
+          : livres[Math.floor(Math.random() * livres.length)].nome;
       }
-      aviso("Que tal " + sorteado.nome + "?");
+      return soltar(giros[i]).then(function () { return passo(i + 1); });
+    };
+
+    passo(0).then(function () {
+      // reserva; se alguém tomar no meio do caminho, tenta outro livre
+      var tentar = function (n) {
+        if (n > 6) return Promise.resolve(null);
+        var livreAgora = itens.filter(function (i) { return !estado.reservas[i.id]; });
+        if (!livreAgora.length) return Promise.resolve("acabou");
+
+        var aindaLivre = livreAgora.some(function (i) { return i.id === candidatoInicial.id; });
+        var candidato = (n === 1 && aindaLivre)
+          ? candidatoInicial
+          : livreAgora[Math.floor(Math.random() * livreAgora.length)];
+
+        return Store.reservar(candidato.id).then(function (r) {
+          if (r && r.ok) {
+            estado.reservas[candidato.id] = 1;
+            return candidato;
+          }
+          return recarrega().then(function () { return tentar(n + 1); });
+        });
+      };
+
+      return tentar(1).then(function (escolhido) {
+        btnSortear.removeAttribute("aria-busy");
+
+        if (escolhido === "acabou") {
+          mostrarSorteio(
+            '<span class="sorteio__rotulo">Todos reservados</span>' +
+            '<span class="sorteio__item sorteio__item--fim">A lista acabou de ficar completa!</span>'
+          );
+          btnSortear.disabled = true;
+          return;
+        }
+        if (!escolhido) return;
+
+        mostrarSorteio(
+          '<span class="sorteio__rotulo">O seu presente é</span>' +
+          '<span class="sorteio__item">' + esc(escolhido.nome) + '</span>' +
+          '<span class="sorteio__cat">' + esc(escolhido.categoria) + ' · reservado no seu nome</span>'
+        );
+
+        desenha();
+        btnSortear.innerHTML = '<svg aria-hidden="true"><use href="#i-presente"/></svg> Sortear outro';
+        mostrarConfirmacao(escolhido.nome);
+      });
     });
   }
+
+  if (btnSortear) btnSortear.addEventListener("click", sortear);
 
   montaFiltros();
   recarrega();

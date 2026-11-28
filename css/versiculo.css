@@ -4,7 +4,7 @@
 
 .versiculo {
   background: var(--rosa-bg);
-  padding-block: clamp(24px, 4vw, 52px) clamp(40px, 6vw, 78px);
+  padding-block: clamp(88px, 9vw, 132px) clamp(78px, 9vw, 126px);
 }
 
 .versiculo__onda {
@@ -14,7 +14,6 @@
   margin-bottom: clamp(-10px, -1vw, -2px);
   position: relative;
   z-index: 1;
-};
 }
 
 .versiculo__onda svg {
@@ -25,15 +24,29 @@
 
 .versiculo__grade {
   display: grid;
-  grid-template-columns: minmax(0, 0.46fr) minmax(0, 1.54fr);
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   align-items: center;
   gap: clamp(18px, 3vw, 44px);
 }
 
 .brasao {
   position: relative;
-  width: min(100%, 300px);
+  width: min(100%, 470px);
   margin-inline: auto;
+}
+
+.brasao img {
+  filter: drop-shadow(0 20px 40px rgba(160, 120, 100, .18));
+}
+
+.brasao::after {
+  content: '';
+  position: absolute;
+  inset: 12% 6%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(241, 168, 177, .22), transparent 68%);
+  z-index: -1;
+  filter: blur(8px);
 }
 
 .brasao picture { display: block; }
@@ -46,6 +59,23 @@
 
 .versiculo__texto {
   text-align: left;
+}
+
+.versiculo__aspas {
+  display: inline;
+  font-family: var(--display);
+  font-size: .9em;
+  line-height: 1;
+  color: var(--rosa-numero);
+  opacity: .55;
+  margin-right: 5px;
+  vertical-align: .42em;
+}
+
+.versiculo__aspas--fim {
+  margin-left: 5px;
+  margin-right: 0;
+  vertical-align: -.08em;
 }
 
 .versiculo__citacao {
@@ -62,8 +92,37 @@
   margin-left: 2px;
 }
 
+/* ornamento entre a citação e a referência: fio + coração + fio */
+.versiculo__ornamento {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: min(320px, 88%);
+  margin: clamp(18px, 2.6vw, 26px) 0 clamp(14px, 2vw, 20px);
+  color: var(--rosa-numero);
+}
+
+.versiculo__ornamento i {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(224, 136, 152, .55));
+}
+
+.versiculo__ornamento i:last-child {
+  background: linear-gradient(90deg, rgba(224, 136, 152, .55), transparent);
+}
+
+.versiculo__ornamento svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  filter: drop-shadow(0 1px 3px rgba(224, 136, 152, .4));
+}
+
 .versiculo__ref {
-  margin-top: clamp(12px, 1.6vw, 18px);
+  width: min(320px, 88%);
+  margin-top: 0;
+  text-align: center;
   font-family: var(--texto);
   font-size: clamp(0.84rem, 1.4vw, 1rem);
   letter-spacing: 0.26em;
@@ -71,70 +130,7 @@
   color: var(--rosa-numero);
 }
 
-/* faixa navy de ícones logo abaixo */
-.atalhos {
-  background: var(--navy);
-  color: var(--rosa-claro);
-  padding-block: clamp(26px, 4vw, 44px);
-}
-
-.atalhos__grade {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(6px, 1.4vw, 20px);
-}
-
-.atalho {
-  text-decoration: none;
-  color: inherit;
-  display: grid;
-  justify-items: center;
-  text-align: center;
-  gap: 6px;
-  padding: clamp(6px, 1vw, 10px) clamp(4px, 1vw, 10px);
-  position: relative;
-  transition: opacity 0.3s var(--ease);
-}
-
-.atalho + .atalho::before {
-  content: "";
-  position: absolute;
-  left: calc(-1 * clamp(3px, 0.7vw, 10px));
-  top: 12%;
-  bottom: 12%;
-  width: 1px;
-  background: rgba(247, 198, 204, 0.28);
-}
-
-.atalho:hover { opacity: 0.82; }
-
-.atalho__icone {
-  width: clamp(26px, 3.8vw, 36px);
-  height: clamp(26px, 3.8vw, 36px);
-  color: var(--rosa-numero);
-}
-
-.atalho__nome {
-  font-family: var(--texto);
-  font-size: clamp(0.8rem, 1.3vw, 0.95rem);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--branco);
-  line-height: 1.5;
-}
-
-.atalho__sub {
-  font-family: var(--texto);
-  font-size: clamp(0.78rem, 1.25vw, 0.92rem);
-  line-height: 1.5;
-  color: rgba(247, 198, 204, 0.7);
-  max-width: 18ch;
-}
-
-.hero__onda,
-.atalhos__onda {
+.hero__onda {
   line-height: 0;
   display: block;
 }
-
-.atalhos__onda svg { width: 100%; height: clamp(26px, 4vw, 52px); display: block; }

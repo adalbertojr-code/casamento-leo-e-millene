@@ -11,25 +11,38 @@ window.CONFIG = {
   },
 
   // Data e hora da cerimônia (fuso de Brasília)
-  data: "2027-08-20T16:00:00-03:00",
+  data: "2027-09-18T15:00:00-03:00",
+  chaPanela: "2027-07-18T16:00:00-03:00",
+  prazoRsvp: "2027-08-10T23:59:00-03:00",
+  rsvpMaxAcompanhantes: 10,
 
   // WhatsApp dos noivos, só números, com DDI e DDD. Ex.: "5511999999999"
   // Deixe vazio ("") para esconder os botões de WhatsApp.
   whatsapp: "5547997065286",
 
   cerimonia: {
-    hora: "A confirmar",
+    hora: "15h",
     local: "Local a confirmar",
     endereco: "Endereço a confirmar"
   },
 
-  recepcao: {
-    hora: "Após a cerimônia",
+  // Local da cerimônia — preenchido, igual ao casamento Kenji & Duda
+  localEvento: {
+    tipo: "Cerimônia",
+    titulo: "Salão do Reino das Testemunhas de Jeová",
+    endereco: "Rua Pintassilgo, 154",
+    bairro: "Bombas — Bombinhas/SC",
+    hora: "15h",
+    mapa: "Salão do Reino das Testemunhas de Jeová, Rua Pintassilgo 154, Bombinhas SC"
+  },
+
+  cha: {
+    hora: "16h",
     local: "Local a confirmar",
     endereco: "Endereço a confirmar"
   },
 
-  traje: "Traje a confirmar",
+  traje: "A confirmar",
 
   // Link do Google Maps da cerimônia (deixe "" para esconder o botão)
   mapaUrl: "",
@@ -50,8 +63,10 @@ window.CONFIG = {
                   Passo a passo completo no LEIA-ME.md.
      ------------------------------------------------------------ */
   infra: {
-    modo: "local",          // troque para "firebase" quando o banco estiver criado
-    firebaseUrl: ""         // ex.: "https://leo-millene-default-rtdb.firebaseio.com"
+    modo: "firebase",
+    firebaseUrl: "https://casamento-leo-millene-default-rtdb.firebaseio.com",
+    firebaseKey: "AIzaSyBj8TZyof7rALwazQH1VSpszdg_G7qf768",
+    painelEmail: "painel@leoemillene.com"
   },
 
   /* ------------------------------------------------------------

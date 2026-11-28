@@ -5,7 +5,7 @@
 .contagem {
   background: var(--rosa-bg);
   text-align: center;
-  padding-block: clamp(28px, 4vw, 52px) clamp(44px, 6vw, 78px);
+  padding-block: clamp(88px, 9vw, 132px) clamp(96px, 10vw, 150px);
   position: relative;
 }
 
@@ -101,7 +101,7 @@
   justify-content: center;
   gap: 12px;
   width: min(100% - (var(--gut) * 2), 780px);
-  margin: clamp(30px, 4.4vw, 56px) auto 0;
+  margin: clamp(42px, 5.5vw, 74px) auto 0;
   color: var(--rosa-faixa);
 }
 

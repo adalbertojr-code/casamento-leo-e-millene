@@ -2,7 +2,10 @@
    LISTA DE PRESENTES — chá de panela
    ============================================================ */
 
-.presentes { background: var(--rosa-bg-2); }
+.presentes {
+  background: var(--rosa-bg-2);
+  padding-top: clamp(72px, 9vw, 132px);
+}
 
 .presentes__introducao {
   max-width: 56ch;
@@ -130,102 +133,142 @@
 /* grade de itens */
 .lista {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
-  gap: 0 clamp(18px, 2.6vw, 38px);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 228px), 1fr));
+  gap: 14px;
   list-style: none;
   margin: 0;
   padding: 0;
-  border-top: 1px solid var(--rosa-borda);
 }
 
+/* cartão de item (do Kenji & Duda, na nossa paleta) */
 .item {
   display: grid;
   grid-template-columns: 1fr auto;
-  align-items: baseline;
-  gap: 2px 10px;
-  padding: 14px 0 12px;
-  border-bottom: 1px solid var(--rosa-borda);
+  align-items: center;
+  gap: 12px;
+  padding: 16px 16px 16px 20px;
+  background: #fff;
+  border: 1px solid rgba(201, 162, 111, .28);
+  border-radius: 10px;
+  transition: border-color .35s, box-shadow .35s var(--ease), background .35s, transform .35s var(--ease);
 }
 
+.item:hover {
+  border-color: rgba(201, 162, 111, .5);
+  box-shadow: 0 12px 26px -20px rgba(120, 90, 75, .6);
+  transform: translateY(-2px);
+}
+
+.item__info { min-width: 0; }
+
 .item__nome {
-  font-size: clamp(1.08rem, 1.7vw, 1.24rem);
-  line-height: 1.45;
+  display: block;
+  font-family: var(--display);
+  font-size: clamp(1.12rem, 1.8vw, 1.28rem);
+  font-weight: 400;
+  line-height: 1.35;
   color: var(--tinta);
   transition: color 0.25s var(--ease);
 }
 
 .item__cat {
-  grid-column: 1;
+  display: block;
+  margin-top: 3px;
   font-family: var(--texto);
-  font-size: clamp(0.74rem, 1.2vw, 0.87rem);
-  letter-spacing: 0.2em;
+  font-size: clamp(0.7rem, 1.15vw, 0.82rem);
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgba(108, 95, 99, 0.6);
+  color: var(--tinta-2);
 }
 
 .item__acao {
-  grid-row: 1 / span 2;
-  grid-column: 2;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  grid-row: auto;
+  grid-column: auto;
   align-self: center;
   font-family: var(--texto);
-  font-size: clamp(0.78rem, 1.25vw, 0.92rem);
-  letter-spacing: 0.14em;
+  font-size: .74rem;
+  letter-spacing: .12em;
   text-transform: uppercase;
-  background: none;
-  border: 0;
-  border-bottom: 1px solid rgba(224, 136, 152, 0.5);
+  padding: 10px 17px;
+  border-radius: 99px;
+  border: 1px solid rgba(224, 136, 152, .55);
+  background: transparent;
   color: var(--rosa-numero);
-  padding: 2px 0 3px;
-  cursor: pointer;
   white-space: nowrap;
-  flex-shrink: 0;
-  opacity: 0;
-  transition: opacity 0.25s var(--ease), color 0.25s var(--ease);
+  cursor: pointer;
+  transition: background .3s, color .3s, border-color .3s, transform .3s;
 }
 
-.item:hover .item__acao,
-.item:focus-within .item__acao { opacity: 1; }
+.item__acao:hover {
+  background: var(--rosa-numero);
+  border-color: var(--rosa-numero);
+  color: #fff;
+}
 
-@media (hover: none) { .item__acao { opacity: 1; } }
+.item__acao:active { transform: scale(.96); }
 
-/* reservado */
-.item.is-reservado .item__nome {
-  color: rgba(108, 95, 99, 0.5);
+/* ---- reservado por outra pessoa: esmaecido, tracejado, risco no nome ---- */
+
+.item.is-reservado:not(.is-meu) {
+  opacity: .58;
+  background: #fbf6f3;
+  border-style: dashed;
+}
+
+.item.is-reservado:not(.is-meu):hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.item.is-reservado:not(.is-meu) .item__nome {
+  color: var(--tinta-2);
   text-decoration: line-through;
-  text-decoration-color: rgba(108, 95, 99, 0.35);
+  text-decoration-color: rgba(140, 117, 112, .5);
   text-decoration-thickness: 1px;
 }
 
-.item.is-reservado .item__acao {
-  opacity: 1;
-  border-bottom-color: transparent;
-  color: rgba(108, 95, 99, 0.5);
+.item.is-reservado:not(.is-meu) .item__acao {
+  border-color: rgba(140, 117, 112, .3);
+  color: var(--tinta-2);
   cursor: default;
+  background: transparent;
 }
 
-.item.is-reservado .item__acao::before {
-  content: "";
-  display: inline-block;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
+.item.is-reservado:not(.is-meu) .item__acao:hover {
+  background: transparent;
+  color: var(--tinta-2);
+  border-color: rgba(140, 117, 112, .3);
+  transform: none;
+}
+
+/* ---- meu presente: fundo rosé, botão LIBERAR sólido ---- */
+
+.item.is-meu {
+  border-color: var(--rosa-numero);
+  background: rgba(241, 168, 177, .1);
+}
+
+.item.is-meu .item__acao {
   background: var(--rosa-numero);
-  margin-right: 6px;
-  vertical-align: 1px;
+  border-color: var(--rosa-numero);
+  color: #fff;
 }
 
-.item.is-meu .item__nome {
-  text-decoration: none;
-  color: var(--navy);
+.item.is-meu .item__acao:hover {
+  background: #c9a26f;
+  border-color: #c9a26f;
+  color: #fff;
 }
-
-.item.is-meu .item__acao { color: var(--navy); }
 
 .item.pulso { animation: pulso 1s var(--ease); }
 
 @keyframes pulso {
-  0%   { background: rgba(241, 168, 177, 0.28); }
-  100% { background: transparent; }
+  0%   { background: rgba(241, 168, 177, 0.45); }
+  100% { background: rgba(241, 168, 177, 0.14); }
 }
 
 /* rodapé da lista */
@@ -256,5 +299,179 @@
   text-align: center;
   color: var(--tinta-2);
   font-size: 1rem;
-  border-bottom: 1px solid var(--rosa-borda);
+}
+
+@media (max-width: 560px) {
+  .lista { grid-template-columns: 1fr; }
+}
+
+/* ---- confirmação de reserva em destaque ---- */
+
+.presentes__confirmacao {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 auto clamp(20px, 3vw, 28px);
+  max-width: 720px;
+  padding: 16px 52px 16px 18px;
+  border-radius: 10px;
+  background: #f2f7ee;
+  border: 1px solid rgba(111, 148, 85, .38);
+  box-shadow: 0 14px 30px -24px rgba(90, 120, 70, .8);
+  animation: confirmaEntrando .5s var(--ease) both;
+}
+
+.presentes__confirmacao[hidden] { display: none; }
+
+@keyframes confirmaEntrando {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.presentes__confirmacao-icone {
+  flex: 0 0 auto;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #6f9455;
+  color: #fff;
+}
+
+.presentes__confirmacao-icone svg { width: 21px; height: 21px; }
+
+.presentes__confirmacao-texto {
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.presentes__confirmacao-texto b {
+  font-family: var(--display);
+  font-size: 1.14rem;
+  font-weight: 400;
+  color: #4b6b38;
+}
+
+.presentes__confirmacao-texto span {
+  font-size: 1rem;
+  color: var(--tinta);
+}
+
+.presentes__confirmacao-texto small {
+  margin-top: 2px;
+  font-size: .84rem;
+  line-height: 1.6;
+  color: var(--tinta-2);
+}
+
+.presentes__confirmacao-fechar {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 1.15rem;
+  line-height: 1;
+  color: #6f8a5c;
+  transition: background .25s;
+}
+
+.presentes__confirmacao-fechar:hover { background: rgba(120, 150, 95, .16); }
+
+/* ---- escolher na surpresa ---- */
+
+.surpresa {
+  position: relative;
+  margin-top: clamp(30px, 4.4vw, 44px);
+  padding: clamp(30px, 4.4vw, 46px);
+  border-radius: 12px;
+  text-align: center;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(241, 168, 177, .22), transparent 70%),
+    #fdf4f2;
+  border: 1px solid var(--rosa-borda);
+  overflow: hidden;
+}
+
+.surpresa__icone {
+  width: 46px;
+  height: 46px;
+  margin: 0 auto 10px;
+  color: var(--rosa-numero);
+  opacity: .85;
+}
+
+.surpresa__titulo {
+  font-family: var(--display);
+  font-size: clamp(1.2rem, 3.2vw, 1.46rem);
+  font-weight: 400;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+
+.surpresa__txt {
+  max-width: 52ch;
+  margin: 0 auto 20px;
+  font-size: 1rem;
+  color: var(--tinta-2);
+}
+
+/* roleta do sorteio */
+.sorteio {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  margin-top: 20px;
+  min-height: 0;
+  overflow: hidden;
+  transition: min-height .5s var(--ease);
+}
+
+.sorteio.tem-resultado { min-height: 92px; }
+
+.sorteio__rotulo {
+  font-size: .78rem;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: #c9a26f;
+}
+
+.sorteio__item {
+  font-family: var(--script);
+  font-size: clamp(1.9rem, 5vw, 2.7rem);
+  line-height: 1.15;
+  color: var(--rosa-numero);
+}
+
+.sorteio__item--fim {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 1.2rem;
+  color: var(--tinta-2);
+}
+
+.sorteio__cat {
+  font-size: .8rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--tinta-2);
+}
+
+.sorteio--rolando .sorteio__item {
+  filter: blur(.6px);
+  opacity: .82;
+  letter-spacing: .02em;
+}
+
+#btnSortear svg {
+  width: 17px;
+  height: 17px;
+  margin-right: 6px;
+  vertical-align: -3px;
 }

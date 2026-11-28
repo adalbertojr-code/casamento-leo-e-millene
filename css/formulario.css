@@ -84,6 +84,29 @@
 
 .campo__privacidade b { font-weight: 600; color: var(--tinta); }
 
+.evento-confirmacao {
+  min-width: 0;
+  margin: 0 0 18px;
+  padding: 16px 18px 4px;
+  border: 1px solid var(--rosa-borda);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.42);
+}
+
+.evento-confirmacao legend {
+  padding: 0 8px;
+  font-family: var(--texto);
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--navy);
+}
+
+.evento-confirmacao .campo:last-child { margin-bottom: 8px; }
+.evento-confirmacao .rotulo { display: block; margin-bottom: 8px; }
+.evento-confirmacao .radios { gap: 8px; }
+.evento-confirmacao .radio { font-size: 0.92rem; }
+
 .radios { display: flex; gap: 8px; flex-wrap: wrap; }
 
 .radio {

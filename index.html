@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Léo &amp; Millene — 20 de agosto de 2027</title>
-<meta name="description" content="O casamento de Léo e Millene: nossa história, o grande dia, lista de presentes e confirmação de presença.">
+<title>Léo &amp; Millene — 18 de setembro de 2027</title>
+<meta name="description" content="O casamento de Léo e Millene: nossa história, o grande dia, chá de panela, presentes e confirmação de presença.">
 <meta name="theme-color" content="#061735">
 
 <meta property="og:type" content="website">
-<meta property="og:title" content="Léo &amp; Millene — 20 de agosto de 2027">
+<meta property="og:title" content="Léo &amp; Millene — 18 de setembro de 2027">
 <meta property="og:description" content="Nossa história, o grande dia, lista de presentes e confirmação de presença.">
-<meta property="og:image" content="assets/foto-casal.jpg">
+<meta property="og:image" content="https://adalbertojr-code.github.io/casamento-leo-e-millene/assets/arte/nova%20logo.jpeg">
 
 <link rel="icon" href="assets/arte/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/arte/favicon.png">
@@ -19,18 +19,36 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Great+Vibes&family=Marcellus&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="css/base.css?v=39d505e3">
-<link rel="stylesheet" href="css/logo.css?v=3cc8184b">
+<link rel="stylesheet" href="css/base.css?v=20261127-espaco-equilibrado">
+<link rel="stylesheet" href="css/logo.css?v=20261124-logo4">
 <link rel="stylesheet" href="css/hero.css?v=4909b465">
-<link rel="stylesheet" href="css/contagem.css?v=831ca24b">
-<link rel="stylesheet" href="css/versiculo.css?v=33c63e0b">
-<link rel="stylesheet" href="css/secoes.css?v=c9d6792f">
-<link rel="stylesheet" href="css/presentes.css?v=5c336ecb">
-<link rel="stylesheet" href="css/formulario.css?v=81558c1c">
-<link rel="stylesheet" href="css/interface.css?v=561bbbd9">
-<link rel="stylesheet" href="css/responsivo.css?v=3be75fdd">
+<link rel="stylesheet" href="css/contagem.css?v=20261126-respiro1">
+<link rel="stylesheet" href="css/versiculo.css?v=20261127-espaco-equilibrado">
+<link rel="stylesheet" href="css/secoes.css?v=20261127-respiro">
+<link rel="stylesheet" href="css/presentes.css?v=20261127-espaco-equilibrado">
+<link rel="stylesheet" href="css/formulario.css?v=20261124-visual1">
+<link rel="stylesheet" href="css/interface.css?v=20261127-aviso-suave">
+<link rel="stylesheet" href="css/abertura.css?v=20261127-logo-parada">
+<link rel="stylesheet" href="css/responsivo.css?v=20261127-toque44">
 </head>
 <body>
+
+<div class="abertura" id="abertura" aria-label="Abertura do convite">
+  <div class="abertura__particulas" aria-hidden="true">
+    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+  </div>
+  <div class="abertura__brilho" aria-hidden="true"></div>
+  <div class="abertura__conteudo">
+    <p class="abertura__prelude">Um convite para celebrar</p>
+    <div class="abertura__linha" aria-hidden="true"><span></span><svg><use href="#i-coracao-linha"/></svg><span></span></div>
+    <div class="abertura__marca">
+      <img src="assets/arte/logo-abertura.png" alt="Leonardo e Millene — 18 de setembro de 2027" width="1008" height="1046">
+    </div>
+    <p class="abertura__assinatura">Leonardo <b>&amp;</b> Millene</p>
+    <p class="abertura__data">18.09.2027</p>
+    <button class="botao abertura__botao" id="btnEntrar" type="button">Abrir o convite</button>
+  </div>
+</div>
 
 <!-- símbolos reutilizados -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -38,12 +56,74 @@
     <path d="M12 20.4C12 20.4 2.6 14.6 2.6 8.7 2.6 5.8 4.9 3.6 7.7 3.6c1.7 0 3.3.9 4.3 2.3 1-1.4 2.6-2.3 4.3-2.3 2.8 0 5.1 2.2 5.1 5.1 0 5.9-9.4 11.7-9.4 11.7z" fill="currentColor"/>
   </symbol>
   <symbol id="i-coracao-linha" viewBox="0 0 24 24">
-    <path d="M12 20.4C12 20.4 2.6 14.6 2.6 8.7 2.6 5.8 4.9 3.6 7.7 3.6c1.7 0 3.3.9 4.3 2.3 1-1.4 2.6-2.3 4.3-2.3 2.8 0 5.1 2.2 5.1 5.1 0 5.9-9.4 11.7-9.4 11.7z" fill="none" stroke="currentColor" stroke-width="1.3"/>
+    <path d="M12 20.4C12 20.4 2.6 14.6 2.6 8.7 2.6 5.8 4.9 3.6 7.7 3.6c1.7 0 3.3.9 4.3 2.3 1-1.4 2.6-2.3 4.3-2.3 2.8 0 5.1 2.2 5.1 5.1 0 5.9-9.4 11.7-9.4 11.7z" fill="none" stroke="currentColor" stroke-width="1.1"/>
+    <path d="M7.4 7.6c-1.5.9-2.2 2.4-2.1 4M16.6 7.6c1.5.9 2.2 2.4 2.1 4" fill="none" stroke="var(--ouro, #d4af6a)" stroke-width=".9" stroke-linecap="round"/>
+    <path d="M9.6 5.6c.3-.9 1-1.4 1.9-1.5M14.4 5.6c-.3-.9-1-1.4-1.9-1.5" fill="none" stroke="var(--ouro, #d4af6a)" stroke-width=".9" stroke-linecap="round"/>
+    <circle cx="4.9" cy="5.2" r=".7" fill="var(--ouro, #d4af6a)"/>
+    <circle cx="19.1" cy="5.2" r=".7" fill="var(--ouro, #d4af6a)"/>
+    <circle cx="12" cy="2.9" r=".6" fill="var(--ouro, #d4af6a)"/>
   </symbol>
-  <symbol id="i-calendario" viewBox="0 0 24 24">
+  <symbol id="i-coracao-divisor" viewBox="0 0 24 24">
+    <path d="M12 20.3C11.5 19.8 3.3 14.7 3.3 8.7c0-2.5 1.8-4.3 4.1-4.3 1.9 0 3.5 1.1 4.6 2.8 1.1-1.7 2.7-2.8 4.6-2.8 2.3 0 4.1 1.8 4.1 4.3 0 6-8.2 11.1-8.7 11.6z" fill="currentColor"/>
+    <path d="M7.1 7.5c.8-.8 1.8-.9 2.6-.4" fill="none" stroke="#fff7f7" stroke-width="1.1" stroke-linecap="round" opacity=".72"/>
+  </symbol>
+  <symbol id="i-info-confirmacao" viewBox="0 0 24 24">
+    <path d="M12 20.3C11.5 19.8 3.3 14.7 3.3 8.7c0-2.5 1.8-4.3 4.1-4.3 1.9 0 3.5 1.1 4.6 2.8 1.1-1.7 2.7-2.8 4.6-2.8 2.3 0 4.1 1.8 4.1 4.3 0 6-8.2 11.1-8.7 11.6z" fill="#d9b98f"/>
+    <path d="M7.1 7.5c.8-.8 1.8-.9 2.6-.4" fill="none" stroke="#fff7f7" stroke-width="1.1" stroke-linecap="round" opacity=".72"/>
+  </symbol>
+  <symbol id="i-info-aliancas" viewBox="0 0 24 24">
+    <circle cx="9.4" cy="14" r="5.6" fill="none" stroke="#d9b98f" stroke-width="1.2"/>
+    <circle cx="14.6" cy="14" r="5.6" fill="none" stroke="#d9b98f" stroke-width="1.2"/>
+    <path d="M12 4.6c.9 1.4 2.3 2 2.3 3.4 0 1.3-1 2.3-2.3 2.3s-2.3-1-2.3-2.3c0-1.4 1.4-2 2.3-3.4z" fill="none" stroke="#c9a26f" stroke-width="1.1"/>
+    <circle cx="6.4" cy="7.2" r=".7" fill="#c9a26f"/>
+    <circle cx="17.6" cy="7.2" r=".7" fill="#c9a26f"/>
+    <path d="M5 9.4q-1.6.6-2.2 2M19 9.4q1.6.6 2.2 2" fill="none" stroke="#c9a26f" stroke-width=".9" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-info-presente" viewBox="0 0 24 24">
+    <rect x="4" y="10.2" width="16" height="9.6" rx="1.2" fill="none" stroke="#d9b98f" stroke-width="1.2"/>
+    <path d="M3 10.2h18M12 10.2V20" fill="none" stroke="#d9b98f" stroke-width="1.2"/>
+    <path d="M12 10.2C9.6 10.2 7 9.2 7 7.4c0-1.3 1-2.1 2.3-2.1 1.7 0 2.7 2.2 2.7 4.9zm0 0c2.4 0 5-1 5-2.8 0-1.3-1-2.1-2.3-2.1-1.7 0-2.7 2.2-2.7 4.9z" fill="none" stroke="#d9b98f" stroke-width="1.2"/>
+    <path d="M12 6.2V4.4M12 4.4l2-.9M12 4.4l-2-.9" fill="none" stroke="#c9a26f" stroke-width=".9" stroke-linecap="round"/>
+    <circle cx="15.8" cy="16.4" r=".7" fill="#c9a26f"/>
+    <circle cx="8.2" cy="16.4" r=".7" fill="#c9a26f"/>
+  </symbol>
+  <symbol id="i-info-duvidas" viewBox="0 0 24 24">
+    <path d="M12 20.3C11.5 19.8 3.3 14.7 3.3 8.7c0-2.5 1.8-4.3 4.1-4.3 1.9 0 3.5 1.1 4.6 2.8 1.1-1.7 2.7-2.8 4.6-2.8 2.3 0 4.1 1.8 4.1 4.3 0 6-8.2 11.1-8.7 11.6z" fill="#d9b98f"/>
+    <path d="M7.1 7.5c.8-.8 1.8-.9 2.6-.4" fill="none" stroke="#fff7f7" stroke-width="1.1" stroke-linecap="round" opacity=".72"/>
+    <circle cx="12" cy="12.4" r="1.2" fill="#c9a26f"/>
+    <circle cx="12" cy="16" r=".7" fill="#c9a26f"/>
+  </symbol>
     <rect x="3.2" y="5.2" width="17.6" height="15.6" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.3"/>
     <path d="M3.2 10h17.6M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="1.3"/>
     <rect x="7" y="13" width="3" height="3" fill="currentColor" opacity=".55"/>
+  </symbol>
+  <symbol id="i-salao" viewBox="0 0 48 40">
+    <path d="M4 7h40M4 7l-2 2M44 7l2 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M8 9v24M40 9v24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M3 34h42" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    <rect x="12" y="12" width="9" height="22" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <circle cx="18.6" cy="24" r=".9" fill="currentColor"/>
+    <rect x="24" y="12" width="14" height="17" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <path d="M24 30h14" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <text x="31" y="24.6" font-family="Georgia,serif" font-size="9" fill="currentColor" text-anchor="middle" letter-spacing=".5">JW</text>
+  </symbol>
+  <symbol id="i-pino" viewBox="0 0 24 24">
+    <path d="M12 21.6s7-6.3 7-11.4A7 7 0 1 0 5 10.2c0 5.1 7 11.4 7 11.4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+    <circle cx="12" cy="10" r="2.5" fill="currentColor"/>
+  </symbol>
+  <symbol id="i-seta" viewBox="0 0 24 24">
+    <path d="M4 12h15M13.4 6.4L19.8 12l-6.4 5.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-igreja" viewBox="0 0 24 24">
+    <path d="M12 2.6v4M10.4 4.2h3.2" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+    <path d="M5 21V10.4l7-4.4 7 4.4V21" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/>
+    <path d="M3 21h18" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+    <rect x="10.4" y="13" width="3.2" height="8" fill="none" stroke="currentColor" stroke-width="1.1"/>
+    <circle cx="12" cy="16" r=".55" fill="currentColor"/>
+  </symbol>
+  <symbol id="i-copas" viewBox="0 0 24 24">
+    <path d="M12 20.3C11.5 19.8 3.3 14.7 3.3 8.7c0-2.5 1.8-4.3 4.1-4.3 1.9 0 3.5 1.1 4.6 2.8 1.1-1.7 2.7-2.8 4.6-2.8 2.3 0 4.1 1.8 4.1 4.3 0 6-8.2 11.1-8.7 11.6z" fill="none" stroke="currentColor" stroke-width="1.1"/>
+    <path d="M8.2 8.4c-.9.6-1.4 1.6-1.4 2.8M15.8 8.4c.9.6 1.4 1.6 1.4 2.8" fill="none" stroke="var(--ouro, #c9a26f)" stroke-width=".85" stroke-linecap="round"/>
   </symbol>
   <symbol id="i-relogio" viewBox="0 0 24 24">
     <circle cx="12" cy="12" r="8.8" fill="none" stroke="currentColor" stroke-width="1.3"/>
@@ -57,18 +137,33 @@
     <path d="M12 13V9.2M12 13l2.8 1.8M9.5 2.6h5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
   </symbol>
   <symbol id="i-aliancas" viewBox="0 0 24 24">
-    <circle cx="9.2" cy="14.2" r="5.4" fill="none" stroke="currentColor" stroke-width="1.3"/>
-    <circle cx="14.8" cy="14.2" r="5.4" fill="none" stroke="currentColor" stroke-width="1.3"/>
-    <path d="M12 5.4l1.5 2.6h-3z" fill="currentColor" opacity=".8"/>
+    <circle cx="9.4" cy="14" r="5.6" fill="none" stroke="currentColor" stroke-width="1.1"/>
+    <circle cx="14.6" cy="14" r="5.6" fill="none" stroke="currentColor" stroke-width="1.1"/>
+    <path d="M12 4.6c.9 1.4 2.3 2 2.3 3.4 0 1.3-1 2.3-2.3 2.3s-2.3-1-2.3-2.3c0-1.4 1.4-2 2.3-3.4z" fill="none" stroke="var(--ouro, #d4af6a)" stroke-width="1.1"/>
+    <circle cx="6.4" cy="7.2" r=".7" fill="var(--ouro, #d4af6a)"/>
+    <circle cx="17.6" cy="7.2" r=".7" fill="var(--ouro, #d4af6a)"/>
+    <path d="M5 9.4q-1.6.6-2.2 2M19 9.4q1.6.6 2.2 2" fill="none" stroke="var(--ouro, #d4af6a)" stroke-width=".9" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-check" viewBox="0 0 24 24">
+    <path d="M4.6 12.6l4.8 4.8L19.4 7.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
   </symbol>
   <symbol id="i-presente" viewBox="0 0 24 24">
-    <rect x="3.4" y="9.6" width="17.2" height="11" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.3"/>
-    <path d="M2.6 9.6h18.8M12 9.6v11" fill="none" stroke="currentColor" stroke-width="1.3"/>
-    <path d="M12 9.6C9.4 9.6 6.6 8.5 6.6 6.6c0-1.4 1.2-2.3 2.6-2.3 1.9 0 2.8 2.4 2.8 5.3zm0 0c2.6 0 5.4-1.1 5.4-3 0-1.4-1.2-2.3-2.6-2.3-1.9 0-2.8 2.4-2.8 5.3z" fill="none" stroke="currentColor" stroke-width="1.3"/>
+    <rect x="4" y="10.2" width="16" height="9.6" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.1"/>
+    <path d="M3 10.2h18M12 10.2V20" fill="none" stroke="currentColor" stroke-width="1.1"/>
+    <path d="M12 10.2C9.6 10.2 7 9.2 7 7.4c0-1.3 1-2.1 2.3-2.1 1.7 0 2.7 2.2 2.7 4.9zm0 0c2.4 0 5-1 5-2.8 0-1.3-1-2.1-2.3-2.1-1.7 0-2.7 2.2-2.7 4.9z" fill="none" stroke="currentColor" stroke-width="1.1"/>
+    <path d="M12 6.2V4.4M12 4.4l2-.9M12 4.4l-2-.9" fill="none" stroke="var(--ouro, #d4af6a)" stroke-width=".9" stroke-linecap="round"/>
+    <circle cx="15.8" cy="16.4" r=".7" fill="var(--ouro, #d4af6a)"/>
+    <circle cx="8.2" cy="16.4" r=".7" fill="var(--ouro, #d4af6a)"/>
+  </symbol>
+  <symbol id="i-whatsapp" viewBox="0 0 24 24">
+    <path d="M19.05 4.91A9.82 9.82 0 0 0 12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.91-7.02zM12.05 20.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24a8.2 8.2 0 0 1 8.24 8.25c0 4.54-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.15.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.16 0-.43.06-.65.31-.22.25-.85.83-.85 2.03s.87 2.35 1 2.51c.12.17 1.72 2.62 4.16 3.67.58.25 1.04.4 1.39.51.59.19 1.12.16 1.54.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z" fill="currentColor"/>
   </symbol>
   <symbol id="i-envelope" viewBox="0 0 24 24">
-    <rect x="2.6" y="5.2" width="18.8" height="13.6" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.3"/>
-    <path d="M3.4 6.6L12 13.2l8.6-6.6" fill="none" stroke="currentColor" stroke-width="1.3"/>
+    <rect x="2.8" y="5.4" width="18.4" height="13.2" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.1"/>
+    <path d="M3.6 6.8L12 13l8.4-6.2" fill="none" stroke="currentColor" stroke-width="1.1"/>
+    <path d="M12 16.2c.5-.9 1.4-1.2 1.4-2.1 0-.7-.6-1.2-1.4-1.2s-1.4.5-1.4 1.2c0 .9.9 1.2 1.4 2.1z" fill="var(--ouro, #d4af6a)" opacity=".9"/>
+    <circle cx="19" cy="16.6" r=".7" fill="var(--ouro, #d4af6a)"/>
+    <circle cx="5" cy="16.6" r=".7" fill="var(--ouro, #d4af6a)"/>
   </symbol>
 
 
@@ -79,8 +174,7 @@
   <div class="topo__grade">
     <a class="logo logo--topo" href="#inicio" aria-label="Léo e Millene — início">
       <picture>
-        <source srcset="assets/arte/monograma-coracao.webp" type="image/webp">
-        <img src="assets/arte/monograma-coracao.png" alt="" width="874" height="779" decoding="async">
+        <img src="assets/arte/logo-coracao.png" alt="Léo e Millene" width="1024" height="789" decoding="async">
       </picture>
     </a>
 
@@ -122,7 +216,7 @@
         <svg><use href="#i-coracao"/></svg>
       </div>
 
-      <p class="hero__data-script" id="heroDataScript">20 de agosto de 2027</p>
+      <p class="hero__data-script" id="heroDataScript">18 de setembro de 2027</p>
 
       <p class="hero__frase">Falta pouco para o nosso<br>grande dia!</p>
 
@@ -182,7 +276,7 @@
     </div>
 
     <div class="divisor" aria-hidden="true">
-      <svg><use href="#i-coracao-linha"/></svg>
+      <svg><use href="#i-coracao-divisor"/></svg>
     </div>
   </div>
 </section>
@@ -201,52 +295,26 @@
 
     <div class="brasao reveal" aria-hidden="true">
       <picture>
-        <source srcset="assets/arte/brasao-rosas.webp" type="image/webp">
-        <img src="assets/arte/brasao-rosas.png" alt="" width="950" height="657" decoding="async">
+        <img src="assets/arte/logo-texto.png" alt="" width="1037" height="885" decoding="async">
       </picture>
     </div>
 
     <div class="versiculo__texto reveal">
       <p class="versiculo__citacao">
-        Além de todas essas coisas, revistam-se de amor, pois é o vínculo perfeito de união.
-        <svg class="coracao" aria-hidden="true"><use href="#i-coracao"/></svg>
+        <span class="versiculo__aspas" aria-hidden="true">“</span>Além de todas essas coisas, revistam-se de amor, pois é o vínculo perfeito de união.<span class="versiculo__aspas versiculo__aspas--fim" aria-hidden="true">”</span>
       </p>
+
+      <div class="versiculo__ornamento" aria-hidden="true">
+        <i></i>
+        <svg><use href="#i-coracao-divisor"/></svg>
+        <i></i>
+      </div>
+
       <p class="versiculo__ref">Colossenses 3:14</p>
     </div>
 
   </div>
 </section>
-
-<div class="atalhos">
-  <div class="wrap atalhos__grade">
-    <a class="atalho" href="#historia">
-      <svg class="atalho__icone"><use href="#i-coracao-linha"/></svg>
-      <span class="atalho__nome">Nossa história</span>
-      <span class="atalho__sub">Como tudo começou</span>
-    </a>
-    <a class="atalho" href="#dia">
-      <svg class="atalho__icone"><use href="#i-aliancas"/></svg>
-      <span class="atalho__nome">O casamento</span>
-      <span class="atalho__sub">Cerimônia e recepção</span>
-    </a>
-    <a class="atalho" href="#presentes">
-      <svg class="atalho__icone"><use href="#i-presente"/></svg>
-      <span class="atalho__nome">Lista de presentes</span>
-      <span class="atalho__sub">Sua presença é o nosso presente!</span>
-    </a>
-    <a class="atalho" href="#confirmacao">
-      <svg class="atalho__icone"><use href="#i-envelope"/></svg>
-      <span class="atalho__nome">Confirmação</span>
-      <span class="atalho__sub">Confirme sua presença</span>
-    </a>
-  </div>
-</div>
-
-<div class="atalhos__onda" aria-hidden="true">
-  <svg viewBox="0 0 1440 60" preserveAspectRatio="none">
-    <path d="M0 0v30c170 22 340 8 500-4 170-13 330-14 500 6 160 19 300 14 440-4V0z" fill="#061735"/>
-  </svg>
-</div>
 
 <!-- ==================== NOSSA HISTÓRIA ==================== -->
 <section class="secao historia" id="historia">
@@ -277,6 +345,12 @@
         <p>Então decidimos dar o próximo passo: nos casar, formar nossa família e continuar escrevendo essa história, com muito amor, companheirismo e, claro, muitos hipopótamos pelo caminho.</p>
 
         <p>E que essa seja apenas a primeira parte da nossa história, porque o nosso para sempre está apenas começando.</p>
+
+        <div class="historia__assinatura">
+          <span class="historia__assina-nome">Léo</span>
+          <svg class="historia__assina-coracao" aria-hidden="true"><use href="#i-coracao"/></svg>
+          <span class="historia__assina-nome">Millene</span>
+        </div>
       </div>
     </div>
   </div>
@@ -286,82 +360,57 @@
 <section class="secao dia" id="dia">
   <div class="wrap">
     <div class="secao__cabeca reveal">
-      <h2 class="secao__script">O casamento</h2>
-      <p class="secao__sub" id="diaData">20 de agosto de 2027 · sexta-feira</p>
+      <h2 class="dia__titulo-grande">O Grande <em>Dia</em></h2>
+      <p class="secao__sub">Tudo o que você precisa saber para estar com a gente</p>
+      <div class="dia__mini-divisor" aria-hidden="true">
+        <svg><use href="#i-coracao-divisor"/></svg>
+      </div>
     </div>
 
-    <div class="dia__grade reveal">
-      <article class="dia__cartao">
-        <svg class="dia__icone"><use href="#i-aliancas"/></svg>
-        <span class="dia__rot">Cerimônia</span>
-        <h3 class="dia__titulo">O sim</h3>
-        <p class="dia__hora" id="horaCerimonia">A confirmar</p>
-        <p class="dia__local" id="localCerimonia">Local a confirmar</p>
-        <p class="dia__end" id="endCerimonia"></p>
-        <a class="dia__mapa" id="mapaBtn" href="#" target="_blank" rel="noopener" hidden>Ver no mapa</a>
-      </article>
+    <div class="dia__faixa-data reveal" id="diaData" aria-label="Data do casamento">
+      <span class="dia__semana">Sábado</span>
+      <span class="dia__ponto" aria-hidden="true">•</span>
+      <span class="dia__numero">18</span>
+      <span class="dia__ponto" aria-hidden="true">•</span>
+      <span class="dia__mes">Setembro</span>
+      <span class="dia__ponto" aria-hidden="true">•</span>
+      <span class="dia__ano">2027</span>
+      <span class="dia__ponto" aria-hidden="true">•</span>
+      <span class="dia__hora-faixa">15h30</span>
+    </div>
 
-      <article class="dia__cartao">
-        <svg class="dia__icone"><use href="#i-presente"/></svg>
-        <span class="dia__rot">Recepção</span>
-        <h3 class="dia__titulo">A festa</h3>
-        <p class="dia__hora" id="horaRecepcao">Após a cerimônia</p>
-        <p class="dia__local" id="localRecepcao">Local a confirmar</p>
-        <p class="dia__end" id="endRecepcao"></p>
-      </article>
+    <div class="dia__locais reveal" id="locais"></div>
 
-      <article class="dia__cartao">
-        <svg class="dia__icone"><use href="#i-coracao-linha"/></svg>
-        <span class="dia__rot">Traje</span>
-        <h3 class="dia__titulo">Como vestir</h3>
-        <p class="dia__hora" id="trajeTxt">A confirmar</p>
-        <p class="dia__end">O mais importante é a sua presença. Escolha algo em que você se sinta bem.</p>
-      </article>
+    <div class="secao__cabeca reveal" style="margin-top:clamp(34px,5vw,54px)">
+      <p class="dia__olho">Como chegar</p>
+      <h3 class="dia__titulo-mapa">Mapa do <em>Local</em></h3>
+      <div class="dia__mini-divisor" aria-hidden="true">
+        <svg><use href="#i-pino"/></svg>
+      </div>
+    </div>
+
+    <div class="mapas reveal" id="mapas"></div>
+
+    <p class="mapas__nota reveal">
+      Toque no mapa para carregar as ruas. O botão <b>Como chegar</b> abre a rota no seu aplicativo de mapas.
+    </p>
+
+    <div class="cha-destaque reveal" id="cha">
+      <div>
+        <span class="dia__rot">Antes do grande dia</span>
+        <h3>Chá de panela</h3>
+        <p id="chaData">18 de julho de 2027 · domingo · 16h</p>
+        <p>Um encontro para celebrar a nova casa e preparar o coração para o nosso sim.</p>
+      </div>
+      <a class="botao botao--linha" href="#confirmacao">Confirmar presença</a>
     </div>
   </div>
 </section>
 
-<!-- ==================== INFORMAÇÕES ==================== -->
-<section class="secao informacoes" id="informacoes">
-  <div class="wrap">
-    <div class="secao__cabeca reveal">
-      <h2 class="secao__script">Informações</h2>
-      <p class="secao__sub">Para você se organizar</p>
-    </div>
-
-    <ul class="info__lista">
-      <li class="info__item reveal">
-        <svg class="info__icone" aria-hidden="true"><use href="#i-coracao-linha"/></svg>
-        <div>
-          <h3 class="info__titulo">Confirmação de presença</h3>
-          <p class="info__txt" id="infoPrazo">Confirme até 20 de julho de 2027, para guardarmos o seu lugar.</p>
-        </div>
-      </li>
-
-      <li class="info__item reveal">
-        <svg class="info__icone" aria-hidden="true"><use href="#i-aliancas"/></svg>
-        <div>
-          <h3 class="info__titulo">Cerimônia e recepção</h3>
-          <p class="info__txt">Os dois acontecem no mesmo lugar. A recepção começa logo após o "sim".</p>
-        </div>
-      </li>
-
-      <li class="info__item reveal">
-        <svg class="info__icone" aria-hidden="true"><use href="#i-presente"/></svg>
-        <div>
-          <h3 class="info__titulo">Lista de presentes</h3>
-          <p class="info__txt">É o nosso chá de panela. Você reserva um item e ele fica marcado só para você.</p>
-        </div>
-      </li>
-
-      <li class="info__item reveal">
-        <svg class="info__icone" aria-hidden="true"><use href="#i-coracao-linha"/></svg>
-        <div>
-          <h3 class="info__titulo">Dúvidas</h3>
-          <p class="info__txt" id="infoContato">Fale com a gente pelo WhatsApp que a resposta chega rapidinho.</p>
-        </div>
-      </li>
-    </ul>
+<!-- ==================== INFORMAÇÕES (ETIQUETA E TRAJE) ==================== -->
+<section class="informacoes" id="informacoes" aria-label="Traje e etiqueta">
+  <div class="informacoes__palco">
+    <img class="informacoes__arte" src="assets/arte/etiqueta-traje.jpg" alt="Traje social modesto. O mais importante é a sua presença. Confirme sua presença, deixe seu celular no silencioso, não convide outras pessoas, não dificulte o trabalho dos fotógrafos, não se atrase, não haverá bebidas alcoólicas, não vá de azul (cor das madrinhas), tire fotos sem flash, não use branco (cor da noiva) e nos dê um abraço antes de ir embora" width="1376" height="768" loading="lazy">
   </div>
 </section>
 
@@ -390,6 +439,18 @@
       </div>
     </div>
 
+    <div class="presentes__confirmacao" id="confirmacaoPresente" role="status" aria-live="polite" hidden>
+      <span class="presentes__confirmacao-icone" aria-hidden="true">
+        <svg><use href="#i-check"/></svg>
+      </span>
+      <div class="presentes__confirmacao-texto">
+        <b>Presente reservado com sucesso!</b>
+        <span id="confirmacaoItem"></span>
+        <small>Fica guardado no seu nome, e ninguém mais pode escolher o mesmo item. Obrigado pelo carinho!</small>
+      </div>
+      <button class="presentes__confirmacao-fechar" id="fecharConfirmacao" type="button" aria-label="Fechar aviso">&times;</button>
+    </div>
+
     <div class="filtros reveal" id="filtros" role="group" aria-label="Filtrar por ambiente"></div>
 
     <ul class="lista reveal" id="lista" aria-live="polite"></ul>
@@ -399,15 +460,29 @@
         Reservou e mudou de ideia? Toque no item marcado como seu e escolha <b>Liberar</b>.
         Ninguém vê quem reservou o quê — só que já foi escolhido.
       </p>
-      <button class="botao botao--linha" id="btnSurpresa" type="button">
-        Quero escolher na surpresa
+    </div>
+
+    <div class="surpresa reveal" id="surpresa">
+      <svg class="surpresa__icone" aria-hidden="true"><use href="#i-presente"/></svg>
+      <h3 class="surpresa__titulo">Prefere escolher na surpresa?</h3>
+      <p class="surpresa__txt">
+        Toque no botão e a gente sorteia um presente livre para você.
+        Fica reservado no seu nome na hora, e você nem precisa pensar.
+      </p>
+
+      <button class="botao" type="button" id="btnSortear">
+        <svg aria-hidden="true"><use href="#i-presente"/></svg>
+        Sortear meu presente
       </button>
+
+      <div class="sorteio" id="sorteio" aria-live="polite"></div>
     </div>
   </div>
 </section>
 
 <!-- ==================== CONFIRMAÇÃO ==================== -->
 <section class="secao confirmacao" id="confirmacao">
+  <span id="duvidas" class="ancora-duvidas" aria-hidden="true"></span>
   <div class="wrap confirmacao__grade">
 
     <div class="confirmacao__texto reveal">
@@ -416,9 +491,9 @@
         <p class="secao__sub">Confirme sua presença</p>
       </div>
 
-      <p>Confirme até o dia <b id="prazoRsvp">20 de julho de 2027</b> para a gente acertar cada detalhe — do lugar à mesa, do bolo ao brinde.</p>
+      <p>Conte para nós se estará presente no casamento e no chá de panela. Cada confirmação é independente, então você pode responder para um ou para os dois encontros.</p>
 
-      <p>Se puder dizer quantas pessoas vêm com você, a gente organiza tudo com mais carinho.</p>
+      <p>Se puder dizer quantas pessoas vêm com você em cada ocasião, vamos preparar tudo com carinho.</p>
 
       <blockquote class="confirmacao__recado">
         E se você ainda não escolheu um presente, não se preocupe: a sua companhia nesse dia já é tudo o que a gente quer.
@@ -443,19 +518,35 @@
             <input type="tel" id="telefone" name="telefone" autocomplete="tel" placeholder="(00) 00000-0000">
           </div>
 
-          <div class="campo">
-            <span class="rotulo">Você vai?</span>
-            <div class="radios">
-              <label class="radio"><input type="radio" name="vai" value="sim" checked> Vou com certeza</label>
-              <label class="radio"><input type="radio" name="vai" value="nao"> Não vou poder</label>
+          <fieldset class="evento-confirmacao">
+            <legend>Casamento · 18 de setembro · 15h</legend>
+            <div class="campo">
+              <span class="rotulo">Você vai ao casamento?</span>
+              <div class="radios">
+                <label class="radio"><input type="radio" name="vaiCasamento" value="sim" checked required> Vou com certeza</label>
+                <label class="radio"><input type="radio" name="vaiCasamento" value="nao"> Não vou poder</label>
+              </div>
             </div>
-          </div>
+            <div class="campo" id="campoAcompanhantesCasamento">
+              <label for="acompanhantesCasamento">Quantas pessoas vêm com você?</label>
+              <input type="number" id="acompanhantesCasamento" name="acompanhantesCasamento" min="0" max="10" value="0" inputmode="numeric">
+            </div>
+          </fieldset>
 
-          <div class="campo" id="campoAcompanhantes">
-            <label for="acompanhantes">Quantas pessoas vêm com você?</label>
-            <input type="number" id="acompanhantes" name="acompanhantes" min="0" max="10" value="0" inputmode="numeric">
-            <span class="campo__dica">Sem contar você.</span>
-          </div>
+          <fieldset class="evento-confirmacao">
+            <legend>Chá de panela · 18 de julho · 16h</legend>
+            <div class="campo">
+              <span class="rotulo">Você vai ao chá?</span>
+              <div class="radios">
+                <label class="radio"><input type="radio" name="vaiCha" value="sim" required> Vou com certeza</label>
+                <label class="radio"><input type="radio" name="vaiCha" value="nao" checked> Não vou poder</label>
+              </div>
+            </div>
+            <div class="campo" id="campoAcompanhantesCha">
+              <label for="acompanhantesCha">Quantas pessoas vêm com você?</label>
+              <input type="number" id="acompanhantesCha" name="acompanhantesCha" min="0" max="10" value="0" inputmode="numeric">
+            </div>
+          </fieldset>
 
           <div class="campo">
             <label for="recado">Deixe um recado (opcional)</label>
@@ -463,10 +554,9 @@
           </div>
 
           <p class="campo__privacidade">
-            O que você escrever fica guardado neste aparelho e é enviado para os
-            noivos pelo WhatsApp, para organizarem a festa. Nada é publicado no site
-            nem compartilhado com mais ninguém. Para corrigir ou apagar sua resposta,
-            é só falar com a gente — ou usar <b>Editar resposta</b> depois de enviar.
+            Você pode confirmar o casamento, o chá ou os dois. Suas respostas ficam
+            neste aparelho e são enviadas aos noivos pelo WhatsApp para organização.
+            Para corrigir ou apagar, use <b>Editar resposta</b> ou fale com a gente.
           </p>
 
           <button class="botao" type="submit" id="btnEnviar" style="width:100%">Confirmar presença</button>
@@ -487,18 +577,25 @@
 <footer class="rodape">
   <a class="logo logo--rodape" href="#inicio" aria-label="Léo e Millene — voltar ao início">
     <picture>
-      <source srcset="assets/arte/monograma-vinho.webp" type="image/webp">
-      <img src="assets/arte/monograma-vinho.png" alt="" width="874" height="779" decoding="async">
+      <source srcset="assets/arte/logo-coracao.png" type="image/png">
+      <img class="rodape__monograma" src="assets/arte/logo-coracao.png" alt="Monograma M &amp; L" width="1024" height="789" loading="lazy" decoding="async">
     </picture>
   </a>
 
   <div class="rodape__linha">
-    <span>M &amp; L</span>
-    <svg class="coracao" aria-hidden="true"><use href="#i-coracao"/></svg>
-    <span>20.08.2027</span>
+    <span>L &amp; M</span>
+    <svg aria-hidden="true"><use href="#i-coracao"/></svg>
+    <span>18.09.2027</span>
   </div>
 
+  <p class="rodape__versiculo">
+    Além de todas essas coisas, revistam-se de amor, pois é o vínculo perfeito de união.
+    <span>Colossenses 3:14</span>
+  </p>
+
   <div class="rodape__links" id="rodapeLinks"></div>
+
+  <p class="rodape__credito">Feito com amor para celebrar o nosso grande dia.</p>
 </footer>
 
 <!-- ==================== AVISO DE MÚSICA ==================== -->
@@ -533,11 +630,12 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/config.js?v=3f0a6f73"></script>
-<script src="js/app.js?v=42dc1d48"></script>
+<script src="js/config.js?v=20261124-visual1"></script>
+<script src="js/app.js?v=20261126-rodape"></script>
 <script src="js/musica.js?v=855eae73"></script>
-<script src="js/presentes.js?v=3c719107"></script>
-<script src="js/presentes-ui.js?v=38763091"></script>
-<script src="js/extra.js?v=d0114c7c"></script>
+<script src="js/presentes.js?v=20261127-firebase1"></script>
+<script src="js/presentes-ui.js?v=20261127-firebase1"></script>
+<script src="js/rsvp.js?v=20261127-firebase1"></script>
+<script src="js/extra.js?v=20261127-firebase1"></script>
 </body>
 </html>

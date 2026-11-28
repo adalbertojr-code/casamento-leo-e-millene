@@ -18,6 +18,21 @@
   }
   window.__toast = toast;
 
+  /* ---------------- abertura ---------------- */
+
+  function ligaAbertura() {
+    var abertura = $("#abertura");
+    var entrar = $("#btnEntrar");
+    if (!abertura) return;
+
+    function sair() {
+      abertura.classList.add("is-saindo");
+      window.setTimeout(function () { abertura.remove(); }, 1000);
+    }
+
+    if (entrar) entrar.addEventListener("click", sair);
+  }
+
   /* ---------------- reveal ---------------- */
 
   function ligaReveal() {
@@ -26,14 +41,21 @@
       alvos.forEach(function (a) { a.classList.add("is-in"); });
       return;
     }
+    /* limiar 0: blocos mais altos que a tela nunca chegariam a 8% visiveis
+       e ficariam presos invisiveis (igual ao Kenji & Duda) */
     var obs = new IntersectionObserver(function (ents) {
       ents.forEach(function (en) {
-        if (en.isIntersecting) {
-          en.target.classList.add("is-in");
-          obs.unobserve(en.target);
-        }
+        if (!en.isIntersecting) return;
+        var el = en.target;
+        var irmaos = Array.prototype.filter.call(el.parentNode.children, function (n) {
+          return n.classList && n.classList.contains("reveal");
+        });
+        var indice = Math.max(irmaos.indexOf(el), 0);
+        el.style.setProperty("--atraso", Math.min(indice * 90, 450) + "ms");
+        el.classList.add("is-in");
+        obs.unobserve(el);
       });
-    }, { rootMargin: "0px 0px -12% 0px", threshold: 0.08 });
+    }, { rootMargin: "0px 0px -24% 0px", threshold: 0 });
 
     alvos.forEach(function (a) { obs.observe(a); });
   }
@@ -96,34 +118,40 @@
     function preenche(d) {
       var nome = $("#nome");
       var tel = $("#telefone");
-      var acomp = $("#acompanhantes");
       var recado = $("#recado");
       if (nome) nome.value = d.nome || "";
       if (tel) tel.value = d.telefone || "";
-      if (acomp) acomp.value = d.acompanhantes || 0;
       if (recado) recado.value = d.recado || "";
-      var radios = $$('input[name="vai"]');
-      radios.forEach(function (r) { r.checked = (r.value === (d.vai || "sim")); });
+      ["Casamento", "Cha"].forEach(function (evento) {
+        var vai = d["vai" + evento] || (evento === "Casamento" ? "sim" : "nao");
+        $$('input[name="vai' + evento + '"]').forEach(function (r) { r.checked = r.value === vai; });
+        var acomp = $("#acompanhantes" + evento);
+        if (acomp) acomp.value = d["acompanhantes" + evento] || 0;
+      });
+      atualizaAcompanhantes();
     }
 
     function mostraOk(d) {
       campos.style.display = "none";
       ok.classList.add("is-on");
-      if (d.vai === "nao") {
-        tituloOk.textContent = "Que pena, mas obrigado pelo carinho";
-        textoOk.textContent = "A gente entende. Se mudar de ideia, é só editar a resposta.";
-      } else {
-        tituloOk.textContent = "Presença confirmada!";
-        textoOk.textContent = "Que alegria ter você com a gente nesse dia.";
-      }
+      var casamento = d.vaiCasamento === "sim";
+      var cha = d.vaiCha === "sim";
+      tituloOk.textContent = casamento && cha ? "Presença confirmada nos dois encontros!" : casamento ? "Presença confirmada no casamento!" : cha ? "Presença confirmada no chá!" : "Obrigado por avisar";
+      textoOk.textContent = casamento || cha ? "Que alegria celebrar com você." : "A gente entende. Se mudar de ideia, é só editar a resposta.";
     }
 
-    $$('input[name="vai"]').forEach(function (r) {
-      r.addEventListener("change", function () {
-        var campo = $("#campoAcompanhantes");
-        if (campo) campo.style.display = r.value === "nao" && r.checked ? "none" : "";
+    function atualizaAcompanhantes() {
+      ["Casamento", "Cha"].forEach(function (evento) {
+        var escolha = $("input[name=vai" + evento + "]:checked");
+        var campo = $("#campoAcompanhantes" + evento);
+        if (campo) campo.style.display = escolha && escolha.value === "sim" ? "" : "none";
       });
+    }
+
+    $$('input[name="vaiCasamento"], input[name="vaiCha"]').forEach(function (r) {
+      r.addEventListener("change", atualizaAcompanhantes);
     });
+    atualizaAcompanhantes();
 
     $("#btnReenviar").addEventListener("click", function () {
       ok.classList.remove("is-on");
@@ -144,8 +172,10 @@
       var dados = {
         nome: nome,
         telefone: ($("#telefone").value || "").trim(),
-        vai: (form.querySelector('input[name="vai"]:checked') || {}).value || "sim",
-        acompanhantes: dados_num("#acompanhantes"),
+        vaiCasamento: (form.querySelector('input[name="vaiCasamento"]:checked') || {}).value || "nao",
+        acompanhantesCasamento: dados_num("#acompanhantesCasamento"),
+        vaiCha: (form.querySelector('input[name="vaiCha"]:checked') || {}).value || "nao",
+        acompanhantesCha: dados_num("#acompanhantesCha"),
         recado: ($("#recado").value || "").trim(),
         quando: new Date().toISOString()
       };
@@ -153,30 +183,32 @@
       salvaLocal(dados);
       mostraOk(dados);
 
-      // Se houver integração de envio, ela entra aqui.
-      // Ao dizer que nao vai, nao abrimos o WhatsApp: quem recusou nao
-      // quer ser jogado numa conversa, e a resposta ja ficou guardada.
       var n = String(CFG.whatsapp || "").replace(/\D/g, "");
-      if (n && dados.vai !== "nao") {
+      if (n && (dados.vaiCasamento === "sim" || dados.vaiCha === "sim")) {
         enviarWhats(n, dados);
-      } else if (dados.vai === "nao") {
-        toast("Resposta salva. Obrigado por avisar.");
       } else {
-        toast("Resposta salva neste aparelho. Obrigado!");
+        toast("Resposta salva. Obrigado por avisar.");
+      }
+
+      // grava no banco do casamento; o painel dos noivos lê daqui
+      if (window.Rsvp) {
+        window.Rsvp.enviar(dados).catch(function (erro) {
+          console.warn("RSVP não enviado ao banco:", erro && erro.message);
+        });
       }
     });
 
     function dados_num(sel) {
       var v = parseInt(($(sel) || {}).value, 10);
-      return isNaN(v) || v < 0 ? 0 : v;
+      return isNaN(v) || v < 0 ? 0 : Math.min(v, Number(CFG.rsvpMaxAcompanhantes) || 10);
     }
 
     function enviarWhats(numero, d) {
       var linhas = [
-        "Confirmacao de presenca - Casamento Leo e Millene",
+        "Confirmacao - Casamento Leo e Millene",
         "Nome: " + d.nome,
-        "Vai: " + (d.vai === "nao" ? "Nao vou poder" : "Sim"),
-        "Acompanhantes: " + d.acompanhantes
+        "Casamento: " + (d.vaiCasamento === "sim" ? "Sim (" + d.acompanhantesCasamento + " acompanhante(s))" : "Nao vou poder"),
+        "Cha de panela: " + (d.vaiCha === "sim" ? "Sim (" + d.acompanhantesCha + " acompanhante(s))" : "Nao vou poder")
       ];
       if (d.telefone) linhas.push("WhatsApp: " + d.telefone);
       if (d.recado) linhas.push("Recado: " + d.recado);
@@ -190,6 +222,7 @@
   /* ---------------- arranque ---------------- */
 
   document.addEventListener("DOMContentLoaded", function () {
+    ligaAbertura();
     ligaReveal();
     ligaMenu();
     ligaForm();

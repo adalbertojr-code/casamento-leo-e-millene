@@ -44,6 +44,9 @@
 
   .hero__texto picture:has(.hero__ramo) { width: clamp(150px, 24vw, 240px); }
 
+  .logo--topo { width: clamp(132px, 28vw, 190px); max-height: 58px; }
+  .logo--topo img { max-height: 58px; }
+
   .historia__grade,
   .confirmacao__grade,
   .versiculo__grade {
@@ -61,7 +64,11 @@
   .versiculo__texto { text-align: center; }
   .versiculo__citacao { margin-inline: auto; }
 
-  .dia__grade { grid-template-columns: 1fr; gap: 12px; }
+  .dia__grade,
+  .dia__grade--unico { grid-template-columns: 1fr; gap: 12px; }
+
+  .cha-destaque { align-items: flex-start; flex-direction: column; }
+  .cha-destaque .botao { width: 100%; }
 }
 
 @media (max-width: 1040px) {
@@ -90,14 +97,12 @@
      place-items do botao nao vale e as tres barras ficam no canto */
   .menu-btn { display: grid; place-items: center; position: relative; z-index: 81; }
 
-  .atalhos__grade { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 8px; }
+  .contagem {
+    padding-block: clamp(50px, 13vw, 70px) clamp(58px, 15vw, 82px);
+  }
 
-  .atalho:nth-child(3)::before,
-  .atalho:nth-child(2n+1)::before { display: none; }
-
-  .atalho:nth-child(n+3) {
-    border-top: 1px solid rgba(247, 198, 204, 0.22);
-    padding-top: 14px;
+  .versiculo {
+    padding-block: clamp(52px, 13vw, 72px) clamp(80px, 22vw, 140px);
   }
 
   .contagem__deck { gap: 5px; }
@@ -121,6 +126,11 @@
   /* 4:3 de altura na tela estreita (era aspect-ratio 3/4) */
   .hero__foto { height: 133vw; }
 
+  .evento-confirmacao { padding: 13px 12px 3px; }
+  .evento-confirmacao legend { font-size: 0.7rem; letter-spacing: 0.08em; }
+  .evento-confirmacao .radios { flex-direction: column; }
+  .aviso-musica { right: 12px; bottom: 62px; width: min(100% - 24px, 270px); }
+
   .hero__titulo { font-size: min(13.5vw, 3.4rem); }
 
   .hero__data-script { font-size: clamp(1.8rem, 7.5vw, 2.5rem); }
@@ -137,18 +147,23 @@
 
   .cartao-contagem { border-radius: 7px; }
 
-  .aviso-musica {
-    flex-wrap: wrap;
-    gap: 10px;
-    bottom: 12px;
-    padding: 12px;
-  }
+  .aviso-musica__texto { font-size: 0.82rem; }
+  .aviso-musica__icone { width: 28px; height: 28px; }
+  .aviso-musica__icone svg { width: 13px; height: 13px; }
+  .aviso-musica__fechar { padding: 2px 4px; }
 
-  .aviso-musica__texto { flex: 1 1 60%; }
+  .som { width: 46px; height: 46px; }
 
-  .som { width: 38px; height: 38px; }
+  .botao { padding: 14px 20px; font-size: 0.8rem; }
 
-  .botao { padding: 12px 18px; font-size: 0.74rem; }
+  /* alvos de toque confortaveis (minimo 44px) para celulares */
+  .abertura__botao { min-height: 44px; padding-block: 15px; font-size: 0.8rem; }
+  .chip { min-height: 44px; padding-block: 11px; }
+  .filtro { min-height: 44px; padding-block: 11px; }
+  .botao { min-height: 44px; }
+  .item__acao { min-height: 44px; padding-block: 9px; }
+  .som { min-width: 46px; min-height: 46px; }
+  .menu-btn { min-width: 46px; min-height: 46px; }
 
   .presentes__rodape { justify-content: center; text-align: center; }
   .presentes__nota { text-align: center; }

@@ -27,7 +27,7 @@
 
   --gut: clamp(18px, 5vw, 56px);
   --max: 1160px;
-  --secao: clamp(56px, 9vw, 104px);
+  --secao: clamp(82px, 10vw, 142px);
 
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
 }
@@ -94,6 +94,7 @@ h1, h2, h3, h4 {
   opacity: 0;
   transform: translateY(14px);
   transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+  transition-delay: var(--atraso, 0ms);
 }
 .reveal.is-in { opacity: 1; transform: none; }
 

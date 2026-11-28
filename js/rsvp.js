@@ -46,7 +46,11 @@
     });
 
     if (nuvem) {
-      var resposta = await fetch(urlBase() + '/rsvp/' + encodeURIComponent(convidado) + '.json', {
+      var token = window.Auth ? await window.Auth.token() : '';
+      var endereco = urlBase() + '/rsvp/' + encodeURIComponent(convidado) + '.json';
+      if (token) endereco += '?auth=' + encodeURIComponent(token);
+
+      var resposta = await fetch(endereco, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(registro)

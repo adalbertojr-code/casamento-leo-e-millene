@@ -6,6 +6,7 @@
 <title>Léo &amp; Millene — 18 de setembro de 2027</title>
 <meta name="description" content="O casamento de Léo e Millene: nossa história, o grande dia, chá de panela, presentes e confirmação de presença.">
 <meta name="theme-color" content="#061735">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://apis.google.com https://securetoken.googleapis.com https://identitytoolkit.googleapis.com https://fonts.googleapis.com https://fonts.gstatic.com; style-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self' https://apis.google.com https://securetoken.googleapis.com https://identitytoolkit.googleapis.com https://casamento-leo-millene-default-rtdb.firebaseio.com https://wa.me; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none';">
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="Léo &amp; Millene — 18 de setembro de 2027">
@@ -327,8 +328,11 @@
     <div class="historia__grade">
       <figure class="historia__figura reveal">
         <div class="historia__moldura">
-          <img src="assets/foto-historia.jpg" alt="Léo e Millene abraçados, no começo de tudo"
-               width="700" height="750" decoding="async">
+          <picture>
+            <source srcset="assets/foto-historia.webp" type="image/webp">
+            <img src="assets/foto-historia.jpg" alt="Léo e Millene abraçados, no começo de tudo"
+                 width="700" height="750" decoding="async" loading="lazy">
+          </picture>
         </div>
         <figcaption class="historia__legenda">Foi num parque aquático que tudo começou</figcaption>
       </figure>
@@ -630,10 +634,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script>
-  window.__FIREBASE_URL = "__FIREBASE_URL__";
-  window.__FIREBASE_KEY = "__FIREBASE_KEY__";
-</script>
+<script src="js/env.js?v=deploy"></script>
 <script src="js/config.js?v=20261124-visual1"></script>
 <script src="js/app.js?v=20261126-rodape"></script>
 <script src="js/musica.js?v=855eae73"></script>

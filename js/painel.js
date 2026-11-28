@@ -231,13 +231,13 @@
       var nome = botao.dataset.nome || 'este presente';
       if (!confirm('Liberar "' + nome + '"? Ele volta para a lista e pode ser escolhido de novo.')) return;
 
+      var token = window.Auth ? await window.Auth.token() : '';
+      var url = urlBase() + '/reservas/' + encodeURIComponent(botao.dataset.liberar) + '.json';
+      if (token) url += '?auth=' + encodeURIComponent(token);
+
       botao.disabled = true;
       try {
-        var resposta = await fetch(
-          urlBase() + '/reservas/' + encodeURIComponent(botao.dataset.liberar) + '.json' +
-            (window.Auth ? '' : ''),
-          { method: 'DELETE' }
-        );
+        var resposta = await fetch(url, { method: 'DELETE' });
         if (!resposta.ok) throw new Error('o banco respondeu ' + resposta.status);
         await carregar();
       } catch (erro) {
@@ -273,9 +273,5 @@
     });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', iniciar);
-  } else {
-    iniciar();
-  }
 })();
+

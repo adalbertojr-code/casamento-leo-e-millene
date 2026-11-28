@@ -181,3 +181,37 @@ Como é tudo estático, não há servidor para manter.
 - [ ] Abrir `diagnostico.html` e confirmar leitura + ETag
 - [ ] Testar no celular de verdade: hero, lista e formulário
 - [ ] Trocar a data de confirmação no texto da seção, se for outra
+
+## 6. Segurança (AppSec)
+
+### Segredos
+- A chave Firebase (`FIREBASE_KEY`) nunca é commitada: ela é injetada no
+  deploy via GitHub Secrets (workflow `.github/workflows/deploy.yml`).
+- `.env`, `.env.*` e `.claude/` estão no `.gitignore`.
+- O histórico do git foi auditado: segredos antigos foram revogados e
+  substituídos. Se uma chave antiga aparecer em commit antigo, **revoke-a**
+  no console do Firebase.
+
+### Autenticação e autorização
+- Login usa Firebase Auth REST (`signInWithPassword`); a senha nunca chega ao
+  servidor próprio (não há servidor).
+- Tokens ficam em `localStorage` e são renovados via `refreshToken`.
+- Limite de 5 tentativas por navegador, bloqueio de 15 minutos.
+- O painel exige sessão autenticada; rotas de dados (RSVP/presentes) são
+  protegidas por regras do Realtime Database.
+
+### Banco de dados (Realtime Database)
+- Regras: leitura/escrita restritas a `reservas` (não à raiz), conforme
+  documentado em `js/config.js`.
+- ETag transacional protege contra reservas simultâneas (HTTP 412).
+
+### Headers de segurança
+- CSP definida via `<meta http-equiv="Content-Security-Policy">` em
+  `index.html`, `painel.html` e `diagnostico.html`.
+- `frame-ancestors 'none'`, `object-src 'none'`, `base-uri 'self'`.
+
+### Limitações conhecidas
+- Sem backend próprio, não há rate-limit global nem logs centralizados.
+- O modo "local" (sem Firebase) guarda dados apenas no navegador.
+- CSP via meta não suporta `X-Frame-Options`; use headers do provedor de
+  hospedagem se necessário.

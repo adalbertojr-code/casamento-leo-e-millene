@@ -8,6 +8,7 @@
 
   var cfg = (window.CONFIG && window.CONFIG.infra) || {};
   var CHAVE = 'lm-token';
+  var FIREBASE_KEY = cfg.firebaseKey || window.__FIREBASE_KEY || '';
 
   function guardar(sessao) {
     try {
@@ -33,7 +34,7 @@
     if (!sessao.refresh) return '';
 
     var resposta = await fetch(
-      'https://securetoken.googleapis.com/v1/token?key=' + encodeURIComponent(cfg.firebaseKey),
+      'https://securetoken.googleapis.com/v1/token?key=' + encodeURIComponent(FIREBASE_KEY),
       {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
@@ -100,7 +101,7 @@
 
       var resposta = await fetch(
         'https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=' +
-          encodeURIComponent(cfg.firebaseKey),
+          encodeURIComponent(FIREBASE_KEY),
         {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },

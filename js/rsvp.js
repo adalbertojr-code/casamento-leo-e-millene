@@ -8,7 +8,8 @@
   'use strict';
 
   var cfg = (window.CONFIG && window.CONFIG.infra) || { modo: 'local' };
-  var nuvem = cfg.modo === 'firebase' && cfg.firebaseUrl && cfg.firebaseKey;
+  var FIREBASE_KEY = cfg.firebaseKey || window.__FIREBASE_KEY || '';
+  var nuvem = cfg.modo === 'firebase' && cfg.firebaseUrl && FIREBASE_KEY;
 
   var CHAVE_RSVP = 'casamento-leo-millene:rsvp';
   var CHAVE_CONVIDADO = 'casamento-leo-millene:convidado';

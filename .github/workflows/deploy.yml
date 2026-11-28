@@ -1,0 +1,32 @@
+name: Deploy e publicação
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v4
+
+      - name: Injetar chaves do Firebase via Secrets
+        env:
+          FIREBASE_URL: ${{ secrets.FIREBASE_URL }}
+          FIREBASE_KEY: ${{ secrets.FIREBASE_KEY }}
+        run: |
+          # Substitui marcadores temporários no index.html e painel.html
+          sed -i 's|__FIREBASE_URL__|'"${FIREBASE_URL}"'|g' index.html
+          sed -i 's|__FIREBASE_KEY__|'"${FIREBASE_KEY}"'|g' index.html
+          sed -i 's|__FIREBASE_URL__|'"${FIREBASE_URL}"'|g' painel.html
+          sed -i 's|__FIREBASE_KEY__|'"${FIREBASE_KEY}"'|g' painel.html
+
+      - name: Publicar no GitHub Pages
+        uses: peaceiris/actions-gh-pages@v3
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./

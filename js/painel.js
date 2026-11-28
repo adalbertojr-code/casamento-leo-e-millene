@@ -14,7 +14,8 @@
   };
 
   var cfg = (window.CONFIG && window.CONFIG.infra) || {};
-  var ligado = cfg.modo === 'firebase' && cfg.firebaseUrl && cfg.firebaseKey;
+  var FIREBASE_KEY = cfg.firebaseKey || window.__FIREBASE_KEY || '';
+  var ligado = cfg.modo === 'firebase' && cfg.firebaseUrl && FIREBASE_KEY;
 
   function urlBase() {
     return String(cfg.firebaseUrl || '').replace(/\/+$/, '');

@@ -3,6 +3,14 @@
    Tudo que muda de conteúdo no site está aqui.
    ============================================================ */
 
+/* Chaves injetadas no deploy (GitHub Actions -> Secrets). Enquanto os
+   marcadores __FIREBASE_*__ não forem substituídos, eles valem como vazio,
+   e o site cai no modo local em vez de tentar falar com o banco. */
+function envInjetada(nome) {
+  var v = typeof window[nome] === "string" ? window[nome] : "";
+  return v && v.indexOf("__") !== 0 ? v : "";
+}
+
 window.CONFIG = {
 
   casal: {
@@ -64,10 +72,13 @@ window.CONFIG = {
      ------------------------------------------------------------ */
   infra: {
     modo: "firebase",
-    firebaseUrl: "https://casamento-leo-millene-default-rtdb.firebaseio.com",
-    firebaseKey: "AIzaSyBj8TZyof7rALwazQH1VSpszdg_G7qf768",
+    firebaseUrl: envInjetada("__FIREBASE_URL") || "https://casamento-leo-millene-default-rtdb.firebaseio.com",
+    firebaseKey: envInjetada("__FIREBASE_KEY"),
     painelEmail: "painel@leoemillene.com"
   },
+
+  // firebaseKey agora é injetado pelo deploy via __FIREBASE_KEY.
+  // Nunca comite essa chave diretamente.
 
   /* ------------------------------------------------------------
      LISTA DE PRESENTES — chá de panela

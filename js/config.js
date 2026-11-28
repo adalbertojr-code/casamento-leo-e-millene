@@ -6,12 +6,15 @@
 /* Chaves injetadas no deploy (GitHub Actions -> Secrets). Enquanto os
    marcadores __FIREBASE_*__ não forem substituídos, eles valem como vazio,
    e o site cai no modo local em vez de tentar falar com o banco. */
-function envInjetada(nome) {
-  var v = typeof window[nome] === "string" ? window[nome] : "";
-  return v && v.indexOf("__") !== 0 ? v : "";
-}
+(function () {
+  'use strict';
 
-window.CONFIG = {
+  function envInjetada(nome) {
+    var v = typeof window[nome] === "string" ? window[nome] : "";
+    return v && v.indexOf("__") !== 0 ? v : "";
+  }
+
+  window.CONFIG = {
 
   casal: {
     ele: "Léo",
@@ -182,3 +185,4 @@ window.CONFIG = {
 
    Depois do casamento, apague o banco ou volte para modo "local".
    ------------------------------------------------------------ */
+})();

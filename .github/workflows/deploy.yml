@@ -5,12 +5,21 @@ on:
     branches: [master]
   workflow_dispatch:
 
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    environment: production
-    permissions:
-      contents: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
       - name: Checkout do código
@@ -21,7 +30,7 @@ jobs:
           FIREBASE_URL: ${{ secrets.FIREBASE_URL }}
           FIREBASE_KEY: ${{ secrets.FIREBASE_KEY }}
         run: |
-          # Substitui marcadores temporários no index.html e painel.html
+          # Substitui marcadores temporários no index.html, painel.html e js/env.js
           sed -i 's|__FIREBASE_URL__|'"${FIREBASE_URL}"'|g' index.html
           sed -i 's|__FIREBASE_KEY__|'"${FIREBASE_KEY}"'|g' index.html
           sed -i 's|__FIREBASE_URL__|'"${FIREBASE_URL}"'|g' painel.html
@@ -29,8 +38,11 @@ jobs:
           sed -i 's|__FIREBASE_URL__|'"${FIREBASE_URL}"'|g' js/env.js
           sed -i 's|__FIREBASE_KEY__|'"${FIREBASE_KEY}"'|g' js/env.js
 
-      - name: Publicar no GitHub Pages
-        uses: peaceiris/actions-gh-pages@v3
+      - name: Empacotar o site
+        uses: actions/upload-pages-artifact@v3
         with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./
+          path: ./
+
+      - name: Publicar no GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

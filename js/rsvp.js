@@ -39,6 +39,13 @@
     catch (e) { return null; }
   }
 
+  async function assinarComFallback(u, o) {
+    if (window.Auth && window.Auth.assinar) return window.Auth.assinar(u, o);
+    var t = window.Auth ? await window.Auth.token() : '';
+    var sep = u.indexOf('?') === -1 ? '?' : '&';
+    return fetch(u + sep + (t ? 'auth=' + encodeURIComponent(t) : ''), o);
+  }
+
   async function enviar(dados) {
     var registro = Object.assign({}, dados, {
       id: convidado,
@@ -46,11 +53,8 @@
     });
 
     if (nuvem) {
-      var token = window.Auth ? await window.Auth.token() : '';
       var endereco = urlBase() + '/rsvp/' + encodeURIComponent(convidado) + '.json';
-      if (token) endereco += '?auth=' + encodeURIComponent(token);
-
-      var resposta = await fetch(endereco, {
+      var resposta = await assinarComFallback(endereco, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(registro)
@@ -70,10 +74,8 @@
       return local ? [local] : [];
     }
 
-    var token = window.Auth ? await window.Auth.token() : '';
-    var endereco = urlBase() + '/rsvp.json' + (token ? '?auth=' + encodeURIComponent(token) : '');
-
-    var resposta = await fetch(endereco, { cache: 'no-store' });
+    var endereco = urlBase() + '/rsvp.json';
+    var resposta = await assinarComFallback(endereco, { cache: 'no-store' });
 
     if (resposta.status === 401 || resposta.status === 403) {
       throw new Error('entre com a conta dos noivos para ver as confirmações');
@@ -87,9 +89,8 @@
   }
 
   async function apagar(id) {
-    var token = window.Auth ? await window.Auth.token() : '';
-    var resposta = await fetch(
-      urlBase() + '/rsvp/' + encodeURIComponent(id) + '.json' + (token ? '?auth=' + encodeURIComponent(token) : ''),
+    var resposta = await assinarComFallback(
+      urlBase() + '/rsvp/' + encodeURIComponent(id) + '.json',
       { method: 'DELETE' }
     );
     if (!resposta.ok) throw new Error('o banco respondeu ' + resposta.status);

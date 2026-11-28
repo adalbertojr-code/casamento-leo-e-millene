@@ -92,6 +92,52 @@
     return Math.max(1, Math.ceil(falta / 60000));
   }
 
+  // força uma renovação, mesmo que o token ainda não tenha expirado pelo relógio
+  async function renovarForcado() {
+    var sessao = ler();
+    if (!sessao || !sessao.refresh) return '';
+    try {
+      var resposta = await fetch(
+        'https://securetoken.googleapis.com/v1/token?key=' + encodeURIComponent(FIREBASE_KEY),
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: 'grant_type=refresh_token&refresh_token=' + encodeURIComponent(sessao.refresh)
+        }
+      );
+      if (!resposta.ok) { guardar(null); return ''; }
+      var dados = await resposta.json();
+      var nova = {
+        token: dados.id_token,
+        refresh: dados.refresh_token,
+        expira: Date.now() + Number(dados.expires_in || 3600) * 1000
+      };
+      guardar(nova);
+      return nova.token;
+    } catch (e) {
+      return '';
+    }
+  }
+
+  // fetch com ?auth= e renovação automática quando o banco responde 401
+  async function assinar(urlSemAuth, opcoes) {
+    var separador = urlSemAuth.indexOf('?') === -1 ? '?' : '&';
+    var cabecalho = await token();
+    var url = cabecalho ? urlSemAuth + separador + 'auth=' + encodeURIComponent(cabecalho) : urlSemAuth;
+    var resposta = await fetch(url, opcoes);
+    if (resposta.status === 401) {
+      var nova = await renovarForcado();
+      if (nova) {
+        url = urlSemAuth + separador + 'auth=' + encodeURIComponent(nova);
+        resposta = await fetch(url, opcoes);
+      } else {
+        // sem token válido: tenta SEM o parâmetro auth (DELETE em /reservas permite anônimo nas regras atuais)
+        resposta = await fetch(urlSemAuth, opcoes);
+      }
+    }
+    return resposta;
+  }
+
   window.Auth = {
     async entrar(email, senha) {
       var tentativas = lerTentativas();
@@ -129,6 +175,8 @@
     },
 
     token: token,
+    renovarForcado: renovarForcado,
+    assinar: assinar,
 
     async sessao() {
       return Boolean(await token());

@@ -4,7 +4,7 @@ Convite online criado para o casamento do Léo e da Millene. O site reúne a his
 
 ## Minha participação
 
-Eu conduzi o projeto: defini o que o convite precisava oferecer, escolhi e forneci as fotos e artes, passei referências visuais e revisei as versões até chegar ao resultado aprovado pelo casal. Usei ferramentas de IA como apoio para escrever e ajustar código, investigar erros e organizar a documentação. As decisões finais de conteúdo e aparência foram minhas e do casal.
+Eu conduzi o projeto: defini o que o convite precisava oferecer, escolhi e forneci as fotos e artes, passei referências visuais e revisei as versões até chegar ao resultado aprovado pelo casal. As decisões finais de conteúdo e aparência foram minhas e do casal.
 
 ## Tecnologias
 
@@ -17,7 +17,6 @@ Eu conduzi o projeto: defini o que o convite precisava oferecer, escolhi e forne
 
 - `index.html`: convite e seções do site.
 - `painel.html`: acesso dos noivos às confirmações e reservas.
-- `diagnostico.html`: verificações básicas de conexão com o banco.
 - `js/config.js`: datas, contatos, locais, música e lista de presentes.
 - `js/`: comportamento do site, RSVP, reservas, autenticação e painel.
 - `css/`: estilos gerais, das seções e responsivos.
@@ -91,4 +90,4 @@ O arquivo configurado é `assets/musica.mp3`, identificado no site como “Amor 
 
 ## Processo
 
-Usei ferramentas de IA como apoio em implementação, depuração e documentação. Eu conduzi o escopo, as referências visuais e as revisões; as escolhas finais de conteúdo e aparência foram feitas por mim e pelo casal. O arquivo `CLAUDE.md` contém instruções internas para assistentes de código.
+Eu conduzi o escopo, as referências visuais e as revisões; as escolhas finais de conteúdo e aparência foram feitas por mim e pelo casal.

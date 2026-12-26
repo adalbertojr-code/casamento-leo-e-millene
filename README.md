@@ -91,3 +91,12 @@ O arquivo configurado é `assets/musica.mp3`, identificado no site como “Amor 
 ## Processo
 
 Eu conduzi o escopo, as referências visuais e as revisões; as escolhas finais de conteúdo e aparência foram feitas por mim e pelo casal.
+
+## Demonstração
+
+**Site ao vivo:** https://adalbertojr-code.github.io/casamento-leo-e-millene/
+
+## Autor
+
+Desenvolvido por [Adalberto Júnior](https://github.com/adalbertojr-code).
+
